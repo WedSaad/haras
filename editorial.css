@@ -1,0 +1,219 @@
+/* =====================================================================
+   النمط التحريري الهادئ — يُفعَّل بـ <html data-style="editorial">
+   خلفية واحدة، عناوين كبيرة، لون إبراز واحد، خطوط رفيعة، زوايا حادة،
+   وحركة دخول هادئة مع التمرير.
+   ===================================================================== */
+html[data-style="editorial"]{
+  --e-bg:#0e1110;
+  --e-ink:#f4f2ee;
+  --e-body:#b7bcb8;
+  --e-faint:#7d8581;
+  --e-accent:#d6ba95;      /* رملي الهوية */
+  --e-accent-2:#00635d;    /* أخضر الهوية */
+  --e-line:rgba(255,255,255,.12);
+  --e-line-soft:rgba(255,255,255,.06);
+  --e-paper:#efebe3;
+  --e-ease:cubic-bezier(.2,.8,.2,1);
+  /* توجيه متغيرات التصميم الحالي للهوية الهادئة */
+  --ink:var(--e-ink);--body:var(--e-body);--faint:var(--e-faint);
+  --green-bright:var(--e-accent);--neon:var(--e-accent);--gold:var(--e-accent);--cyan:#8fb5ad;
+  --line:var(--e-line);--line-soft:var(--e-line-soft);--glow:none;--shadow:none;
+  background:var(--e-bg);
+}
+html[data-style="editorial"] body{background:var(--e-bg)!important;color:var(--e-body)}
+html[data-style="editorial"] body::before,
+html[data-style="editorial"] body::after,
+html[data-style="editorial"] #cyberParticles,
+html[data-style="editorial"] .cursor-aura,
+html[data-style="editorial"] #boot,
+html[data-style="editorial"] .execution-output,
+html[data-style="editorial"] .sec-head::before,
+html[data-style="editorial"] .hero .wrap::before,
+html[data-style="editorial"] .hero .wrap::after,
+html[data-style="editorial"] .btn::before{display:none!important}
+html[data-style="editorial"] body.booting{overflow:auto!important}
+html[data-style="editorial"] *,html[data-style="editorial"] *::before,html[data-style="editorial"] *::after{text-shadow:none!important}
+html[data-style="editorial"] .scroll-progress{height:2px;background:transparent}
+html[data-style="editorial"] .scroll-progress i{background:var(--e-accent)!important;box-shadow:none!important}
+
+/* ---------- الأقسام: خلفية واحدة بدون فواصل ---------- */
+html[data-style="editorial"] main > section,
+html[data-style="editorial"] main > .tl-band,
+html[data-style="editorial"] main > .tl-band > section,
+html[data-style="editorial"] main > .tiers-band,
+html[data-style="editorial"] main > .tiers-band > section,
+html[data-style="editorial"] #summary,html[data-style="editorial"] #camps,html[data-style="editorial"] #objectives,
+html[data-style="editorial"] #journey,html[data-style="editorial"] #register{
+  background:none!important;border-block:0!important;box-shadow:none!important;
+}
+html[data-style="editorial"] main > section,
+html[data-style="editorial"] main > .tl-band > section,
+html[data-style="editorial"] main > .tiers-band > section{padding-block:clamp(72px,9vw,128px)!important}
+
+/* ---------- الشريط العلوي ---------- */
+html[data-style="editorial"] .nav-shell{
+  border-radius:0!important;border:0!important;border-bottom:1px solid var(--e-line)!important;
+  background:rgba(14,17,16,.86)!important;box-shadow:none!important;backdrop-filter:blur(10px);
+}
+html[data-style="editorial"] .nav-links a{color:var(--e-body)}
+html[data-style="editorial"] .nav-links a:hover{color:var(--e-ink);background:transparent}
+html[data-style="editorial"] .nav-links a::after{background:var(--e-accent)}
+html[data-style="editorial"] .nav-links .nav-cta{
+  border-radius:0!important;background:var(--e-accent)!important;color:#141210!important;border:1px solid var(--e-accent)!important;box-shadow:none!important;
+}
+html[data-style="editorial"] .burger span{background:var(--e-ink)!important;box-shadow:none!important}
+html[data-style="editorial"] .nav-open .nav-links{background:var(--e-bg)!important;border-radius:0!important;box-shadow:none!important}
+
+/* ---------- الواجهة ---------- */
+html[data-style="editorial"] .hero{text-align:start!important;background:none!important;padding-top:clamp(132px,15vw,190px)!important}
+html[data-style="editorial"] .e-meta{
+  display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  font-size:.82rem;color:var(--e-faint);margin-bottom:clamp(28px,4vw,48px);
+}
+html[data-style="editorial"] .e-meta .mono{direction:ltr;unicode-bidi:isolate}
+html[data-style="editorial"] .hero h1{
+  font-size:clamp(2.9rem,8.6vw,7.4rem)!important;line-height:1.08!important;font-weight:700!important;
+  letter-spacing:-.025em;color:var(--e-ink)!important;max-width:14ch;margin:0!important;text-wrap:balance;
+}
+html[data-style="editorial"] .hero h1 .hl{
+  display:block;background:none!important;-webkit-text-fill-color:var(--e-accent)!important;color:var(--e-accent)!important;
+  white-space:normal!important;padding:0!important;
+}
+html[data-style="editorial"] .hero .lede{
+  margin:clamp(28px,4vw,44px) 0 0!important;max-width:46ch;font-size:clamp(1.02rem,1.4vw,1.2rem);color:var(--e-body)!important;
+}
+html[data-style="editorial"] .hero .lede br{display:none}
+html[data-style="editorial"] .hero-actions{justify-content:flex-start!important;margin-top:32px!important}
+html[data-style="editorial"] .e-strip{
+  position:relative;display:flex;flex-wrap:wrap;gap:10px 0;margin-top:clamp(56px,8vw,96px);padding-top:18px;
+  font-size:.86rem;color:var(--e-faint);
+}
+html[data-style="editorial"] .e-strip span{flex:1 1 0;min-width:120px}
+html[data-style="editorial"] .e-strip span::before{content:attr(data-n);font-family:var(--mono);color:var(--e-accent);margin-inline-end:10px}
+
+/* ---------- خط رفيع يُرسَم ---------- */
+html[data-style="editorial"] .e-rule{position:absolute;inset-inline:0;top:0;height:1px;background:var(--e-line);overflow:hidden}
+html[data-style="editorial"] .e-rule::after{
+  content:"";position:absolute;inset:0;background:var(--e-accent);transform:scaleX(0);transform-origin:right center;
+  transition:transform 1.1s var(--e-ease) .15s;
+}
+html[data-style="editorial"] .e-in .e-rule::after,html[data-style="editorial"] .e-rule.e-in::after{transform:scaleX(1)}
+
+/* ---------- عنوان صغير فوق كل قسم ---------- */
+html[data-style="editorial"] .e-eyebrow{
+  position:relative;display:flex;justify-content:space-between;gap:16px;padding-top:16px;margin-bottom:clamp(28px,4vw,44px);
+  font-size:.82rem;color:var(--e-faint);
+}
+html[data-style="editorial"] .e-eyebrow b{font-weight:500;color:var(--e-ink)}
+html[data-style="editorial"] .e-eyebrow .mono{color:var(--e-accent);margin-inline-end:10px}
+
+/* ---------- عناوين الأقسام ---------- */
+html[data-style="editorial"] .sec-head{max-width:none!important;margin-bottom:clamp(36px,5vw,64px)!important}
+html[data-style="editorial"] .sec-head .kick{display:none}
+html[data-style="editorial"] .sec-head h2{
+  font-size:clamp(2.1rem,5vw,4.2rem)!important;line-height:1.12!important;font-weight:700!important;
+  letter-spacing:-.02em;color:var(--e-ink)!important;max-width:18ch;margin-bottom:18px!important;
+}
+html[data-style="editorial"] .sec-head p{color:var(--e-body)!important;font-size:1.06rem!important;max-width:56ch}
+
+/* ---------- البطاقات: خطوط رفيعة وزوايا حادة ---------- */
+html[data-style="editorial"] :is(.folder,.editor,.screen,.jstep,.leg,.tier,.kpi,.cta,.alert,.rank-calibrator,.camp-panel,.camp-chip,.metho){
+  border-radius:0!important;box-shadow:none!important;background:transparent!important;
+  border:1px solid var(--e-line)!important;filter:none!important;
+}
+html[data-style="editorial"] :is(.folder,.editor,.screen,.jstep,.leg,.tier,.kpi,.cta,.alert,.rank-calibrator,.camp-panel)::before,
+html[data-style="editorial"] :is(.folder,.editor,.screen,.jstep,.leg,.tier,.kpi,.cta,.alert,.rank-calibrator,.camp-panel)::after{display:none!important}
+html[data-style="editorial"] :is(.folder,.jstep,.leg,.tier,.kpi,.camp-chip):hover{border-color:var(--e-accent)!important}
+html[data-style="editorial"] :is(.folder,.jstep,.leg,.tier,.kpi) :is(h3,h4){color:var(--e-ink)!important}
+html[data-style="editorial"] :is(.folder,.jstep,.leg,.tier,.kpi) p{color:var(--e-body)!important}
+html[data-style="editorial"] .kpi .ic{background:transparent!important;border:1px solid var(--e-line);border-radius:0!important}
+html[data-style="editorial"] .kpi .ic svg{stroke:var(--e-accent)!important}
+html[data-style="editorial"] .folder .stamp{color:var(--e-accent)!important;border-color:var(--e-accent)!important}
+html[data-style="editorial"] .tier{--tier-color:var(--e-accent)!important;opacity:1!important}
+html[data-style="editorial"] .tier .zpill{border-radius:0!important}
+html[data-style="editorial"] .crow{border-radius:0!important}
+html[data-style="editorial"] .crow .ln{color:var(--e-faint)!important}
+html[data-style="editorial"] .crow .str{color:var(--e-ink)!important}
+html[data-style="editorial"] .objectives-toolbar{display:none!important}
+html[data-style="editorial"] .crow .cline{border-inline-start-color:transparent!important;background:none!important;animation:none!important}
+html[data-style="editorial"] .crow + .crow{border-top:1px solid var(--e-line-soft)}
+html[data-style="editorial"] .crow:hover .cline{background:rgba(255,255,255,.025)!important}
+html[data-style="editorial"] .crow.open .cline{border-inline-start-color:var(--e-accent)!important;background:rgba(214,186,149,.05)!important}
+html[data-style="editorial"] .cexp .cmt .txt{color:var(--e-body)!important}
+html[data-style="editorial"] .camp-chip[aria-pressed="true"]{border-color:var(--e-accent)!important;background:rgba(214,186,149,.06)!important}
+html[data-style="editorial"] .camp-start strong{color:var(--e-accent)!important}
+html[data-style="editorial"] .camp-reqs li svg{stroke:var(--e-accent)!important}
+
+/* ---------- الأزرار ---------- */
+html[data-style="editorial"] .btn{
+  border-radius:0!important;box-shadow:none!important;font-weight:600;letter-spacing:0;
+  transition:translate .2s var(--e-ease),background-color .2s,color .2s,border-color .2s!important;
+}
+html[data-style="editorial"] .btn-primary{background:var(--e-accent)!important;color:#141210!important;border:1px solid var(--e-accent)!important}
+html[data-style="editorial"] .btn-primary:hover{background:#e6cfae!important;transform:none!important}
+html[data-style="editorial"] .btn-ivory,html[data-style="editorial"] .btn-light{
+  background:transparent!important;color:var(--e-ink)!important;border:1px solid var(--e-ink)!important;
+}
+html[data-style="editorial"] .btn-ivory:hover,html[data-style="editorial"] .btn-light:hover{background:var(--e-ink)!important;color:var(--e-bg)!important;transform:none!important}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+  html[data-style="editorial"] .btn:hover{translate:0 -2px}
+}
+
+/* ---------- قسم فاتح واحد لكسر الإيقاع ---------- */
+html[data-style="editorial"] #value{background:var(--e-paper)!important;color:#2f3431}
+html[data-style="editorial"] #value .sec-head h2,html[data-style="editorial"] #value .kpi h4{color:#121514!important}
+html[data-style="editorial"] #value .sec-head p,html[data-style="editorial"] #value .kpi p{color:#4a4f4c!important}
+html[data-style="editorial"] #value .kpi{border-color:rgba(0,0,0,.14)!important}
+html[data-style="editorial"] #value .kpi:hover{border-color:var(--e-accent-2)!important}
+html[data-style="editorial"] #value .kpi .ic{border-color:rgba(0,0,0,.14)}
+html[data-style="editorial"] #value .kpi .ic svg{stroke:var(--e-accent-2)!important}
+html[data-style="editorial"] #value .e-eyebrow{color:#5c615e}
+html[data-style="editorial"] #value .e-eyebrow b{color:#121514}
+html[data-style="editorial"] #value .e-eyebrow .mono{color:var(--e-accent-2)}
+html[data-style="editorial"] #value .e-rule{background:rgba(0,0,0,.14)}
+html[data-style="editorial"] #value .e-rule::after{background:var(--e-accent-2)}
+
+/* ---------- الدعوة الأخيرة ---------- */
+html[data-style="editorial"] .cta{text-align:start!important;padding:clamp(36px,6vw,72px)!important}
+html[data-style="editorial"] .cta h2{font-size:clamp(2.2rem,5.4vw,4.6rem)!important;line-height:1.1!important;color:var(--e-ink)!important}
+html[data-style="editorial"] .cta p{color:var(--e-body)!important}
+
+/* ---------- التذييل ---------- */
+html[data-style="editorial"] footer{background:var(--e-bg)!important;border-top:1px solid var(--e-line)!important}
+
+/* ---------- الحركة: دخول هادئ مع التمرير ---------- */
+html[data-style="editorial"] :is(.reveal,.stagger>*,.tiltable,.kpi,.folder,.jstep,.tier,.leg){transform:none!important;filter:none!important}
+html[data-style="editorial"] .reveal{opacity:0;translate:0 28px;transition:opacity .8s var(--e-ease),translate .9s var(--e-ease)!important}
+html[data-style="editorial"] .reveal.in{opacity:1;translate:0 0}
+html[data-style="editorial"] .stagger>*{opacity:0;translate:0 28px;animation:none!important;transition:opacity .7s var(--e-ease),translate .8s var(--e-ease),border-color .2s!important}
+html[data-style="editorial"] .stagger.in>*{opacity:1;translate:0 0}
+html[data-style="editorial"] .stagger.in>*:nth-child(2){transition-delay:.08s}
+html[data-style="editorial"] .stagger.in>*:nth-child(3){transition-delay:.16s}
+html[data-style="editorial"] .stagger.in>*:nth-child(4){transition-delay:.24s}
+html[data-style="editorial"] .stagger.in>*:nth-child(5){transition-delay:.32s}
+html[data-style="editorial"] .stagger.in>*:nth-child(n+6){transition-delay:.4s}
+html[data-style="editorial"] .e-eyebrow{opacity:0;translate:0 14px;transition:opacity .7s var(--e-ease),translate .8s var(--e-ease)}
+html[data-style="editorial"] .e-eyebrow.e-in{opacity:1;translate:0 0}
+/* دخول الواجهة عند فتح الصفحة */
+html[data-style="editorial"] .hero :is(.e-meta,h1,.lede,.hero-actions,.e-strip){animation:e-rise .9s var(--e-ease) both}
+html[data-style="editorial"] .hero h1{animation-delay:.08s}
+html[data-style="editorial"] .hero .lede{animation-delay:.2s}
+html[data-style="editorial"] .hero .hero-actions{animation-delay:.3s}
+html[data-style="editorial"] .hero .e-strip{animation-delay:.4s}
+@keyframes e-rise{from{opacity:0;translate:0 24px}to{opacity:1;translate:0 0}}
+/* الفقرات تتضح تدريجيًا وأنت تقرأ (في المتصفحات التي تدعم ذلك) */
+@supports (animation-timeline:view()){
+  html[data-style="editorial"] .sec-head p{animation:e-read linear both;animation-timeline:view();animation-range:entry 0% cover 30%}
+  @keyframes e-read{from{opacity:.25}to{opacity:1}}
+}
+
+@media (max-width:760px){
+  html[data-style="editorial"] .e-strip span{flex:1 1 45%}
+  html[data-style="editorial"] .e-eyebrow span:last-child{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  html[data-style="editorial"] :is(.reveal,.stagger>*,.e-eyebrow){opacity:1!important;translate:none!important;transition:none!important}
+  html[data-style="editorial"] .hero *{animation:none!important}
+  html[data-style="editorial"] .sec-head p{animation:none!important}
+  html[data-style="editorial"] .e-rule::after{transform:scaleX(1);transition:none}
+}

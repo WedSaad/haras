@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>معاينة الجوال — مبادرة استكشاف المواهب السيبرانية</title>
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  /* صفحة معاينة داخلية: تعرض الموقع بمقاس الجوال (390×844) */
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;background:#e9e3d8;color:#0a2a27;font:400 1rem/1.7 'IBM Plex Sans Arabic',system-ui,sans-serif}
+  header{padding:22px 20px 0;text-align:center}
+  h1{margin:0;font-size:1.15rem;font-weight:500}
+  header p{margin:2px 0 0;font-size:.9rem;color:#4d6461}
+  .phones{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:28px 48px;padding:22px 20px 40px}
+  figure{margin:0;display:grid;justify-items:center;gap:12px}
+  figcaption{font-size:.92rem;color:#4d6461}
+  .phone{padding:11px;border-radius:calc(46px * var(--s,1) + 11px);background:#07110f;box-shadow:inset 0 0 0 2px #24403c,0 34px 60px -26px rgba(1,43,40,.6)}
+  .screen{direction:ltr;width:calc(390px * var(--s,1));height:calc(844px * var(--s,1));border-radius:calc(36px * var(--s,1));overflow:hidden;background:#001c1a}
+  iframe{display:block;width:390px;height:844px;border:0;transform:scale(var(--s,1));transform-origin:0 0}
+</style>
+</head>
+<body>
+<header>
+  <h1>معاينة الجوال</h1>
+  <p>مرّر داخل كل شاشة، المقاس 390×844</p>
+</header>
+<main class="phones">
+  <figure>
+    <div class="phone"><div class="screen"><iframe name="mx-phone" src="./index.html?touch=1" title="الصفحة الرئيسية بمقاس الجوال"></iframe></div></div>
+    <figcaption>الصفحة الرئيسية</figcaption>
+  </figure>
+  <figure>
+    <div class="phone"><div class="screen"><iframe name="mx-phone" src="./exam.html" title="صفحة آلية الاختبار بمقاس الجوال"></iframe></div></div>
+    <figcaption>آلية الاختبار</figcaption>
+  </figure>
+</main>
+<script>
+  // تصغير الشاشتين لتناسبا ارتفاع النافذة
+  // النسبة تُقرَّب بحيث يكون عرض الشاشة عددًا صحيحًا من البكسلات (حتى لا يظهر خط رفيع عند الحواف)
+  const fit = () => { const s = Math.max(0.55, Math.min(1, (innerHeight - 170) / 866)); document.documentElement.style.setProperty('--s', (Math.round(390 * s / 2) * 2 / 390).toFixed(5)); };
+  fit(); addEventListener('resize', fit);
+</script>
+</body>
+</html>

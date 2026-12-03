@@ -1,0 +1,111 @@
+/* =====================================================================
+   التفاعل بين الأقسام — <html data-flow="glow|recede|chapter">
+   glow:    توهّج خلفي ينتقل ويغيّر لونه مع كل قسم
+   recede:  القسم السابق يتراجع ويخفت وأنت تدخل اللي بعده
+   chapter: مؤشر أعلى الصفحة باسم القسم الحالي وتقدّمك فيه
+   ===================================================================== */
+
+/* ---------- glow ---------- */
+.f-glow{
+  position:fixed;z-index:0;pointer-events:none;left:50%;top:50%;
+  width:72vmax;height:72vmax;border-radius:50%;
+  translate:var(--fx,-10%) var(--fy,-50%);
+  background:var(--fc,var(--green-bright));opacity:.11;filter:blur(120px);
+  transition:translate 1.6s cubic-bezier(.2,.8,.2,1),background-color 1.4s ease;
+}
+@media (max-width:760px){.f-glow{opacity:.09;filter:blur(80px)}}
+
+/* ---------- recede ---------- */
+html[data-flow="recede"] .f-block{transform-origin:50% 0;will-change:opacity,scale}
+
+/* ---------- chapter ---------- */
+.f-chapter{
+  position:fixed;z-index:205;left:50%;top:86px;translate:-50% 0;
+  display:flex;align-items:center;gap:12px;min-width:min(360px,calc(100vw - 32px));
+  padding:8px 10px 8px 16px;border-radius:999px;
+  background:rgba(3,12,10,.86);border:1px solid var(--line);backdrop-filter:blur(12px);
+  font-size:.88rem;color:var(--body);
+  opacity:0;pointer-events:none;transition:opacity .35s,translate .35s;
+}
+.f-chapter.on{opacity:1;pointer-events:auto}
+.f-chapter .n{font-family:var(--mono);color:var(--green-bright);direction:ltr;unicode-bidi:isolate}
+.f-chapter .name{flex:1;color:var(--ink);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.f-chapter .bar{position:absolute;inset-inline:16px;bottom:-1px;height:2px;border-radius:2px;overflow:hidden}
+.f-chapter .bar i{display:block;height:100%;width:100%;transform-origin:right center;transform:scaleX(var(--p,0));background:linear-gradient(270deg,var(--green-bright),var(--cyan))}
+.f-chapter button{
+  display:grid;place-items:center;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);
+  background:transparent;color:var(--ink);cursor:pointer;transition:rotate .25s,background .2s;
+}
+@media (hover:hover){.f-chapter button:hover{background:rgba(255,255,255,.06)}}
+.f-chapter button[aria-expanded="true"]{rotate:180deg}
+.f-chapter button:focus-visible,.f-chapter-list a:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.f-chapter-list{
+  position:fixed;z-index:204;left:50%;top:134px;translate:-50% 0;min-width:min(360px,calc(100vw - 32px));
+  display:grid;gap:2px;padding:8px;border-radius:16px;background:rgba(3,12,10,.95);border:1px solid var(--line);backdrop-filter:blur(12px);
+}
+.f-chapter-list[hidden]{display:none}
+.f-chapter-list a{display:flex;gap:12px;padding:9px 12px;border-radius:10px;color:var(--body);text-decoration:none;font-size:.92rem}
+.f-chapter-list a .n{font-family:var(--mono);color:var(--faint)}
+@media (hover:hover){.f-chapter-list a:hover{background:rgba(255,255,255,.05);color:var(--ink)}}
+.f-chapter-list a[aria-current="true"]{color:var(--ink)}
+.f-chapter-list a[aria-current="true"] .n{color:var(--green-bright)}
+@media (max-width:760px){.f-chapter{top:auto;bottom:14px}.f-chapter-list{top:auto;bottom:66px}}
+
+@media (prefers-reduced-motion:reduce){
+  .f-glow{transition:none}
+  html[data-flow="recede"] .f-block{opacity:1!important;scale:none!important}
+}
+
+/* ---------- snap: سلايدز بالتمرير ---------- */
+@media (min-width:901px) and (min-height:620px) and (prefers-reduced-motion:no-preference){
+  html[data-flow~="snap"] main > section,
+  html[data-flow~="snap"] main > .tl-band > section,
+  html[data-flow~="snap"] main > .tiers-band > section{
+    min-height:100svh;display:flex;flex-direction:column;justify-content:center;
+    scroll-margin-top:0!important;padding-top:110px!important;padding-bottom:60px!important;
+  }
+  html[data-flow~="snap"] .f-slide > .wrap,
+  html[data-flow~="snap"] .f-slide > section > .wrap{
+    transition:opacity .7s cubic-bezier(.2,.8,.2,1),translate .8s cubic-bezier(.2,.8,.2,1);
+  }
+  html[data-flow~="snap"] .f-slide:not(.f-active) > .wrap,
+  html[data-flow~="snap"] .f-slide:not(.f-active) > section > .wrap{opacity:.18;translate:0 32px}
+}
+
+/* ---------- stack: سلايدز متراكبة ---------- */
+html[data-flow~="stack"] main > .f-sheet:is(#summary,#camps,#objectives,#journey,#value,#register,#methodology,#tiers,section,div){
+  position:sticky;
+  background:linear-gradient(180deg,#04100d,#020806 240px)!important;
+  border-radius:32px 32px 0 0;
+  box-shadow:0 -1px 0 rgba(105,255,176,.14),0 -28px 60px rgba(0,0,0,.55)!important;
+}
+html[data-flow~="stack"] main > .f-sheet:first-child:is(#summary,section){border-radius:0;box-shadow:none!important;background:transparent!important}
+html[data-flow~="stack"] .f-sheet > .wrap,html[data-flow~="stack"] .f-sheet > section > .wrap{transform-origin:50% 0;will-change:opacity,scale}
+@media (max-width:760px){html[data-flow~="stack"] main > .f-sheet{border-radius:22px 22px 0 0}}
+
+/* ---------- tint: لون الخلفية يتبدّل ---------- */
+.f-tint{position:fixed;inset:0;z-index:0;pointer-events:none;background:#020806;opacity:.9;transition:background-color 1.6s ease}
+
+/* ---------- thread: خيط يربط الأقسام ---------- */
+.f-thread{
+  position:absolute;z-index:2;width:2px;border-radius:2px;background:rgba(255,255,255,.06);pointer-events:none;
+  inset-inline-start:max(14px,calc((100vw - 1180px) / 2 - 34px));
+}
+.f-thread-fill{position:absolute;top:0;inset-inline:0;height:0;border-radius:2px;background:linear-gradient(var(--green-bright),var(--cyan));box-shadow:0 0 10px var(--green-bright)}
+.f-node{
+  position:absolute;left:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;
+  background:#020806;border:2px solid rgba(255,255,255,.16);transition:border-color .4s,background .4s,box-shadow .4s,scale .4s;
+}
+.f-node.on{border-color:var(--green-bright);background:var(--green-bright);box-shadow:0 0 0 5px rgba(66,245,161,.12);scale:1.1}
+html[data-flow~="thread"] .sec-head h2{transition:color .5s}
+html[data-flow~="thread"] .sec-head:not(.f-lit) h2{color:color-mix(in srgb,var(--ink) 62%,transparent)}
+@media (max-width:760px){.f-thread{inset-inline-start:8px}.f-node{width:9px;height:9px;margin:-4.5px 0 0 -4.5px}}
+
+/* ---------- hscroll: رحلة أفقية ---------- */
+.f-hs.f-hs-on{padding:0!important}
+.f-hs.f-hs-on > .wrap{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center;overflow:hidden;padding-top:90px}
+.f-hs.f-hs-on .jpath{overflow:visible}
+.f-hs.f-hs-on .journey{display:flex!important;gap:22px;will-change:transform}
+.f-hs.f-hs-on .jstep{flex:0 0 min(400px,34vw);min-height:260px}
+.f-hs.f-hs-on .m-jline{display:none}
+@media (prefers-reduced-motion:reduce){.f-tint{transition:none}.f-node{transition:none}}

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head><script src="../../_runtime/open-from-disk.js" data-key="ec06d88a-85cd-4ed0-80a0-1ced01fdbcbb"></script>
+<meta charset="UTF-8">
+<title>خيارات أيقونة المحطات</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--mono:'IBM Plex Mono',monospace;--cyan:#45dbff;--green:#42f5a1;--gold:#e3c880;--bg:#030908}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#05100c;padding:48px 24px;display:grid;gap:56px;font-family:var(--mono)}
+h3{color:#9eb8ac;font-size:.8rem;margin-bottom:20px;font-weight:600}
+.row{display:flex;gap:64px;background:var(--bg);border:1px solid rgba(69,219,255,.18);border-radius:14px;padding:36px 40px;align-items:flex-end}
+.stop{display:flex;flex-direction:column;align-items:center;gap:14px}
+.node{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;position:relative}
+.node svg{width:16px;height:16px;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.date{color:var(--cyan);font-size:.7rem}
+/* A: checkmark for done, dot for current */
+.a-done{background:var(--cyan);box-shadow:0 0 14px rgba(69,219,255,.5)}
+.a-done svg{stroke:#03110d}
+.a-now{background:transparent;border:2.5px solid var(--gold)}
+.a-now i{width:8px;height:8px;border-radius:50%;background:var(--gold)}
+/* B: numbers instead of checks */
+.b-node{background:rgba(255,255,255,.06);border:1.5px solid rgba(69,219,255,.4);color:#cfeeff;font-weight:600;font-size:.85rem}
+.b-now{background:var(--gold);border-color:var(--gold);color:#241800}
+/* C: plain dots, current filled ring */
+.c-done{background:var(--cyan)}
+.c-now{background:transparent;border:2.5px solid var(--gold);box-shadow:0 0 0 4px rgba(227,200,128,.15)}
+</style>
+</head>
+<body>
+
+<div>
+<h3>خيار A — علامة صح للمنجز، ونقطة فارغة بحدّ ذهبي للمرحلة الحالية</h3>
+<div class="row">
+  <div class="stop"><span class="node a-done"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span><span class="date">12 JUL</span></div>
+  <div class="stop"><span class="node a-done"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span><span class="date">17 JUL</span></div>
+  <div class="stop"><span class="node a-done"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span><span class="date">19 JUL</span></div>
+  <div class="stop"><span class="node a-done"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span><span class="date">29 JUL</span></div>
+  <div class="stop"><span class="node a-done"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span><span class="date">02 AUG</span></div>
+  <div class="stop"><span class="node a-now"><i></i></span><span class="date" style="color:var(--gold)">04 AUG — اليوم</span></div>
+</div>
+</div>
+
+<div>
+<h3>خيار B — أرقام محطات بدل علامة الصح، والمرحلة الحالية بلون ذهبي</h3>
+<div class="row">
+  <div class="stop"><span class="node b-node">١</span><span class="date">12 JUL</span></div>
+  <div class="stop"><span class="node b-node">٢</span><span class="date">17 JUL</span></div>
+  <div class="stop"><span class="node b-node">٣</span><span class="date">19 JUL</span></div>
+  <div class="stop"><span class="node b-node">٤</span><span class="date">29 JUL</span></div>
+  <div class="stop"><span class="node b-node">٥</span><span class="date">02 AUG</span></div>
+  <div class="stop"><span class="node b-node b-now">٦</span><span class="date" style="color:var(--gold)">04 AUG — اليوم</span></div>
+</div>
+</div>
+
+<div>
+<h3>خيار C — نقاط مصمتة بسيطة بدون أيقونة، والحالية نقطة مفرغة بحلقة</h3>
+<div class="row">
+  <div class="stop"><span class="node c-done" style="width:16px;height:16px"></span><span class="date">12 JUL</span></div>
+  <div class="stop"><span class="node c-done" style="width:16px;height:16px"></span><span class="date">17 JUL</span></div>
+  <div class="stop"><span class="node c-done" style="width:16px;height:16px"></span><span class="date">19 JUL</span></div>
+  <div class="stop"><span class="node c-done" style="width:16px;height:16px"></span><span class="date">29 JUL</span></div>
+  <div class="stop"><span class="node c-done" style="width:16px;height:16px"></span><span class="date">02 AUG</span></div>
+  <div class="stop"><span class="node c-now" style="width:16px;height:16px"></span><span class="date" style="color:var(--gold)">04 AUG — اليوم</span></div>
+</div>
+</div>
+
+</body>
+</html>

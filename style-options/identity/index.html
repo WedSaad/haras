@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الهوية والتفاعل والواجهة</title>
+<link rel="icon" type="image/png" href="../../favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#05100d;--panel:#0a1814;--line:rgba(255,255,255,.1);--ink:#f2f7f5;--body:#b3c7be;--faint:#7f978c;--accent:#42f5a1}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;background:var(--bg);color:var(--body);display:grid;grid-template-rows:auto 1fr}
+.bar{display:flex;flex-wrap:wrap;align-items:flex-start;gap:18px 32px;padding:18px clamp(16px,3vw,32px);border-bottom:1px solid var(--line);background:var(--panel)}
+.bar h1{color:var(--ink);font-size:1.1rem;flex-basis:100%}
+fieldset{border:0;display:grid;gap:8px;min-width:0}
+legend{color:var(--faint);font-size:.82rem;margin-bottom:8px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{position:relative}
+.opts input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.chip{display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);color:var(--body);font-size:.9rem;cursor:pointer;transition:border-color .2s,background .2s,color .2s;white-space:nowrap}
+.chip i{display:flex}
+.chip i b{width:12px;height:12px;border-radius:50%;border:1px solid rgba(255,255,255,.25);margin-inline-start:-4px}
+.chip i b:first-child{margin-inline-start:0}
+.opts input:checked + .chip{border-color:var(--accent);background:rgba(66,245,161,.08);color:var(--ink)}
+.opts input:focus-visible + .chip{outline:2px solid #45dbff;outline-offset:2px}
+.opts label:hover .chip{border-color:rgba(66,245,161,.45)}
+.desc{font-size:.85rem;color:var(--faint);max-width:56ch;min-height:1.4em}
+.tools{display:flex;gap:10px;align-items:center;margin-inline-start:auto;align-self:flex-end}
+.tools a,.tools button{font:inherit;font-size:.88rem;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:10px;padding:8px 14px;text-decoration:none;cursor:pointer}
+.tools a:hover,.tools button:hover{border-color:var(--accent)}
+.tools button[aria-pressed="true"]{border-color:var(--accent);background:rgba(66,245,161,.08)}
+.stage{position:relative;display:grid;place-items:center;padding:16px;min-height:0}
+iframe{width:100%;height:100%;border:1px solid var(--line);border-radius:14px;background:#000;transition:width .3s}
+.stage.mobile iframe{width:390px;max-width:100%}
+@media (max-width:760px){.tools{margin-inline-start:0}.stage{padding:8px}}
+</style>
+</head>
+<body>
+<header class="bar">
+  <h1>الهوية البصرية × التفاعل × الواجهة</h1>
+
+  <fieldset>
+    <legend>الهوية</legend>
+    <div class="opts" data-group="id">
+      <label><input type="radio" name="id" value="current"><span class="chip"><i><b style="background:#42f5a1"></b><b style="background:#45dbff"></b><b style="background:#020806"></b></i>الحالية</span></label>
+      <label><input type="radio" name="id" value="a"><span class="chip"><i><b style="background:#D6BA95"></b><b style="background:#4FB3A9"></b><b style="background:#020806"></b></i>أ — لمسة الهوية</span></label>
+      <label><input type="radio" name="id" value="b" checked><span class="chip"><i><b style="background:#D6BA95"></b><b style="background:#7FC9BE"></b><b style="background:#0B463F"></b></i>ب — الأخضر المؤسسي</span></label>
+      <label><input type="radio" name="id" value="c"><span class="chip"><i><b style="background:#D6BA95"></b><b style="background:#00635D"></b><b style="background:#011A17"></b></i>ج — المؤسسي الهادئ</span></label>
+    </div>
+    <p class="desc" data-desc="id"></p>
+  </fieldset>
+
+  <fieldset>
+    <legend>التفاعل بين الأقسام</legend>
+    <div class="opts" data-group="flow">
+      <label><input type="radio" name="flow" value="glow" checked><span class="chip">توهّج متنقّل</span></label>
+      <label><input type="radio" name="flow" value="thread"><span class="chip">توهّج + خيط</span></label>
+      <label><input type="radio" name="flow" value="hscroll"><span class="chip">توهّج + رحلة أفقية</span></label>
+      <label><input type="radio" name="flow" value="tint"><span class="chip">لون الخلفية يتبدّل</span></label>
+    </div>
+    <p class="desc" data-desc="flow"></p>
+  </fieldset>
+
+  <fieldset>
+    <legend>الواجهة (الهيرو)</legend>
+    <div class="opts" data-group="hero">
+      <label><input type="radio" name="hero" value="none"><span class="chip">بدون مؤثر</span></label>
+      <label><input type="radio" name="hero" value="radar" checked><span class="chip">رادار الاستكشاف</span></label>
+      <label><input type="radio" name="hero" value="circuit"><span class="chip">مسارات إلكترونية</span></label>
+      <label><input type="radio" name="hero" value="shield"><span class="chip">درع رقمي</span></label>
+      <label><input type="radio" name="hero" value="panel"><span class="chip">لوحة استكشاف حيّة</span></label>
+    </div>
+    <p class="desc" data-desc="hero"></p>
+  </fieldset>
+
+  <div class="tools">
+    <button type="button" data-replay>أعد تشغيل الحركة ↻</button>
+    <button type="button" data-mobile aria-pressed="false">عرض الجوال</button>
+    <a data-open href="#" target="_blank" rel="noopener">افتح بصفحة كاملة ↗</a>
+  </div>
+</header>
+
+<main class="stage">
+  <iframe title="معاينة الموقع" data-frame></iframe>
+</main>
+
+<script>
+const DESC = {
+  id: {
+    current: 'ألوان الموقع الحالية: أخضر نيون وسماوي على خلفية سوداء.',
+    a: 'الخلفية السوداء نفسها، والنيون صار رملي #D6BA95 من هوية الوزارة، والسماوي أخضر فاتح.',
+    b: 'الخلفية أخضر داكن من لون الوزارة #00635D، والأزرار والعناوين بالرملي #D6BA95.',
+    c: 'ألوان «ب» بدون جزيئات الخلفية والوهج، والعنوان الرئيسي رملي بلون واحد. الأكثر رسمية.'
+  },
+  flow: {
+    glow: 'توهّج خافت خلف المحتوى ينتقل ويغيّر لونه مع كل قسم.',
+    thread: 'التوهّج + خط رفيع على جانب الصفحة يمتلئ وأنت تنزل ويضيء عند كل قسم.',
+    hscroll: 'التوهّج + قسم «رحلة بناء الكفاءات» يثبت والمراحل تتحرك أفقيًا وأنت تنزل (على الكمبيوتر).',
+    tint: 'الخلفية كلها تاخذ درجة خفيفة مختلفة مع كل قسم وتنتقل بنعومة.'
+  },
+  hero: {
+    none: 'الواجهة بدون مؤثر إضافي.',
+    radar: 'رادار يمسح بهدوء خلف العنوان، وتضيء عليه نقاط «مواهب» كل ما مر عليها، يعبّر عن الاستكشاف.',
+    circuit: 'مسارات دوائر إلكترونية تمتد من أطراف الشاشة نحو العنوان وتمر فيها نبضات بيانات.',
+    shield: 'درع رقمي بخطوط رفيعة يُرسم خلف العنوان، بداخله شبكة عُقد، ونبضة تدور على حافته.',
+    panel: 'الواجهة بعمودين: النص على جنب، ولوحة استكشاف حيّة على الجنب الثاني تعرض مراحل التقييم وتقدّمها.'
+  }
+};
+const frame = document.querySelector('[data-frame]');
+const open = document.querySelector('[data-open]');
+const stage = document.querySelector('.stage');
+const mobileBtn = document.querySelector('[data-mobile]');
+const val = n => document.querySelector(`input[name="${n}"]:checked`).value;
+function update(){
+  const id = val('id'), flow = val('flow'), hero = val('hero');
+  const url = `./${id}/index-${flow}.html?hero=${hero}`;
+  if (!frame.src.endsWith(url.slice(1))) frame.src = url;
+  open.href = url;
+  document.querySelector('[data-desc="id"]').textContent = DESC.id[id];
+  document.querySelector('[data-desc="flow"]').textContent = DESC.flow[flow];
+  document.querySelector('[data-desc="hero"]').textContent = DESC.hero[hero];
+  history.replaceState(null, '', `#${id}-${flow}-${hero}`);
+}
+const m = location.hash.slice(1).split('-');
+if (m.length >= 2) {
+  document.querySelector(`input[name="id"][value="${m[0]}"]`)?.click();
+  document.querySelector(`input[name="flow"][value="${m[1]}"]`)?.click();
+  if (m[2]) document.querySelector(`input[name="hero"][value="${m[2]}"]`)?.click();
+}
+document.querySelectorAll('input[type=radio]').forEach(r => r.addEventListener('change', update));
+document.querySelector('[data-replay]').addEventListener('click', () => frame.contentWindow.location.reload());
+mobileBtn.addEventListener('click', () => {
+  const on = stage.classList.toggle('mobile');
+  mobileBtn.setAttribute('aria-pressed', String(on));
+});
+update();
+</script>
+</body>
+</html>

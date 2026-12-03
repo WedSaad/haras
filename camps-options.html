@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>خيارات قسم المعسكرات</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --font:'IBM Plex Sans Arabic',system-ui,sans-serif;
+  --mono:'IBM Plex Mono',monospace;
+  --green:#42f5a1; --gold:#ffc95c; --ink:#f2fffa; --body:#9eb8ac; --muted:#8fab9e;
+  --bg:#030a08; --line:rgba(255,255,255,.08); --edge:rgba(105,255,176,.2);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#05100c;color:var(--body);font-family:var(--font);padding:48px 16px;display:grid;gap:56px;line-height:1.7}
+.page-head{max-width:1180px;margin-inline:auto;width:100%}
+.page-head h1{color:#fff;font-size:1.6rem;margin-bottom:6px}
+h3.label{font-family:var(--font);color:var(--green);font-size:.95rem;margin-bottom:6px;font-weight:600}
+.label-note{font-size:.9rem;margin-bottom:16px;max-width:70ch}
+.opt{max-width:1180px;margin-inline:auto;width:100%}
+section.demo{background:radial-gradient(720px 480px at 8% 20%,rgba(66,245,161,.06),transparent 70%),var(--bg);border:1px solid var(--edge);border-radius:18px;padding:clamp(24px,5vw,60px)}
+.sec-head{margin-bottom:32px;max-width:640px}
+h2{color:#fff;font-size:clamp(1.5rem,2.6vw,2rem);margin-bottom:8px;line-height:1.3}
+.sec-head p{font-size:1rem}
+a{color:inherit;text-decoration:none}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-family:var(--font);font-weight:600;font-size:.95rem;padding:12px 24px;border-radius:12px;color:#03100c;background:linear-gradient(135deg,#69ffb0,#2dcf87 70%);border:1px solid #69ffb0;box-shadow:0 10px 30px rgba(66,245,161,.2);transition:transform .2s,box-shadow .2s;white-space:nowrap}
+.btn:hover{transform:translateY(-2px);box-shadow:0 0 36px rgba(66,245,161,.32)}
+.btn:focus-visible,.chip:focus-visible{outline:2px solid #45dbff;outline-offset:3px}
+.btn svg{width:16px;height:16px;flex:none}
+.btn-ghost{background:transparent;color:var(--green);border-color:rgba(66,245,161,.45);box-shadow:none}
+.btn-ghost:hover{background:rgba(66,245,161,.08);box-shadow:none}
+.date{color:var(--gold);font-weight:700}
+
+/* shared facts strip (B, C, D) */
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px}
+.facts span{border:1px solid var(--line);background:rgba(255,255,255,.025);border-radius:999px;padding:6px 14px;font-size:.88rem;color:#dcefe6}
+.facts b{color:var(--muted);font-weight:500;margin-inline-end:6px}
+
+/* A: cards (current) */
+.grid-a{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.card-a{display:flex;flex-direction:column;gap:16px;padding:26px;border:1px solid var(--edge);border-radius:14px;background:linear-gradient(145deg,rgba(6,22,18,.92),rgba(3,12,10,.96))}
+.card-a h4{color:#fff;font-size:1.2rem}
+.card-a .start{display:flex;gap:10px;align-items:baseline;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.card-a .start span{color:var(--muted);font-size:.9rem}
+.card-a dl{display:grid;grid-template-columns:1fr 1fr;gap:12px 18px}
+.card-a dt{color:var(--muted);font-size:.82rem}
+.card-a dd{color:#e6f5ee;font-weight:600}
+.card-a .btn{margin-top:auto;width:100%}
+
+/* B: compact list */
+.list-b{border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.row-b{display:grid;grid-template-columns:48px 1fr auto auto;align-items:center;gap:20px;padding:20px 24px;border-top:1px solid var(--line);transition:background .2s}
+.row-b:first-child{border-top:0}
+.row-b:hover{background:rgba(66,245,161,.04)}
+.row-b .n{font-family:var(--mono);color:#6f9384;font-size:.85rem}
+.row-b h4{color:#fff;font-size:1.05rem;font-weight:600}
+.row-b .when{font-size:.92rem;color:var(--muted)}
+@media (max-width:760px){
+  .row-b{grid-template-columns:1fr;gap:8px;padding:20px}
+  .row-b .n{display:none}
+  .row-b .btn{width:100%;margin-top:8px}
+}
+
+/* C: grouped by start date */
+.groups-c{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.group-c{border:1px solid var(--edge);border-radius:14px;padding:24px;background:linear-gradient(145deg,rgba(6,22,18,.92),rgba(3,12,10,.96))}
+.group-c .g-head{display:flex;align-items:baseline;gap:10px;margin-bottom:18px}
+.group-c .g-head span{color:var(--muted);font-size:.9rem}
+.group-c .g-head .date{font-size:1.5rem}
+.group-c ul{list-style:none;display:grid;gap:10px}
+.group-c li{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 16px;border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.02)}
+.group-c li h4{color:#fff;font-size:1rem;font-weight:600}
+@media (max-width:760px){
+  .groups-c{grid-template-columns:1fr}
+  .group-c li{flex-direction:column;align-items:stretch}
+  .group-c li .btn{width:100%}
+}
+
+/* D: pick your entity */
+.picker-d{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:24px;align-items:start}
+.chips{display:grid;gap:10px}
+.chip{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;text-align:start;font:inherit;color:#dcefe6;background:rgba(255,255,255,.02);border:1px solid var(--line);border-radius:12px;padding:14px 18px;cursor:pointer;transition:border-color .2s,background .2s}
+.chip small{color:var(--muted);font-size:.82rem;white-space:nowrap}
+.chip:hover{border-color:rgba(66,245,161,.4)}
+.chip[aria-pressed="true"]{border-color:var(--green);background:rgba(66,245,161,.07);color:#fff}
+.panel-d{border:1px solid var(--edge);border-radius:14px;padding:28px;background:linear-gradient(145deg,rgba(6,22,18,.92),rgba(3,12,10,.96));display:grid;gap:18px}
+.panel-d .k{color:var(--muted);font-size:.88rem}
+.panel-d h4{color:#fff;font-size:1.35rem;line-height:1.5}
+.panel-d .start{display:flex;gap:10px;align-items:baseline}
+.panel-d .start .date{font-size:1.4rem}
+.panel-d dl{display:grid;grid-template-columns:1fr 1fr;gap:12px 18px;padding-top:16px;border-top:1px solid var(--line)}
+.panel-d dt{color:var(--muted);font-size:.82rem}
+.panel-d dd{color:#e6f5ee;font-weight:600;white-space:nowrap}
+.panel-d .btn{width:100%}
+.reqs{padding-top:16px;border-top:1px solid var(--line)}
+.reqs h5{color:#fff;font-size:.95rem;font-weight:600;margin-bottom:10px}
+.reqs ul{list-style:none;display:grid;gap:8px}
+.reqs li{display:flex;gap:10px;align-items:flex-start;color:#cfe3d9;font-size:.92rem;line-height:1.65}
+.reqs li svg{width:16px;height:16px;flex:none;margin-top:4px;stroke:var(--green);fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:760px){.picker-d{grid-template-columns:1fr}}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="page-head">
+  <h1>خيارات عرض قسم «المعسكرات المتاحة»</h1>
+  <p>نفس المعلومات في أربع طرق عرض. كل الأزرار تفتح روابط المعسكرات الحقيقية.</p>
+</header>
+
+<!-- ============ A ============ -->
+<div class="opt">
+  <h3 class="label">الخيار أ — بطاقات (المعروض حالياً)</h3>
+  <p class="label-note">كل جهة ببطاقة كاملة. واضح، لكن تتكرر نفس التفاصيل أربع مرات ويطوّل القسم في الجوال.</p>
+  <section class="demo">
+    <div class="sec-head"><h2>المعسكرات المتاحة</h2><p>اختر معسكر جهتك وسجّل عبر بوابة أكاديمية طويق.</p></div>
+    <div class="grid-a" data-render="a"></div>
+  </section>
+</div>
+
+<!-- ============ B ============ -->
+<div class="opt">
+  <h3 class="label">الخيار ب — قائمة مختصرة</h3>
+  <p class="label-note">التفاصيل المشتركة تُكتب مرة وحدة فوق، وكل جهة سطر فيه الاسم والتاريخ والزر. الأقصر والأسرع في القراءة.</p>
+  <section class="demo">
+    <div class="sec-head"><h2>المعسكرات المتاحة</h2><p>اختر معسكر جهتك وسجّل عبر بوابة أكاديمية طويق.</p></div>
+    <div class="facts" data-render="facts"></div>
+    <div class="list-b" data-render="b"></div>
+  </section>
+</div>
+
+<!-- ============ C ============ -->
+<div class="opt">
+  <h3 class="label">الخيار ج — حسب تاريخ البداية</h3>
+  <p class="label-note">المعسكرات مقسومة على دفعتين بالتاريخ. يبيّن متى يبدأ كل معسكر من أول نظرة.</p>
+  <section class="demo">
+    <div class="sec-head"><h2>المعسكرات المتاحة</h2><p>دفعتان تبدآن في ديسمبر 2026.</p></div>
+    <div class="facts" data-render="facts"></div>
+    <div class="groups-c" data-render="c"></div>
+  </section>
+</div>
+
+<!-- ============ D ============ -->
+<div class="opt">
+  <h3 class="label">الخيار د — اختر جهتك</h3>
+  <p class="label-note">قائمة بالجهات، وإذا اخترت وحدة تظهر تفاصيلها وزرها. مساحة ثابتة مهما زاد عدد الجهات.</p>
+  <section class="demo">
+    <div class="sec-head"><h2>المعسكرات المتاحة</h2><p>اختر جهتك لعرض تفاصيل المعسكر والتسجيل.</p></div>
+    <div class="picker-d">
+      <div class="chips" role="group" aria-label="الجهات" data-render="d-chips"></div>
+      <div class="panel-d" aria-live="polite" data-render="d-panel"></div>
+    </div>
+  </section>
+</div>
+
+<script>
+const CAMPS=[
+  {name:'الشؤون الصحية بوزارة الحرس الوطني',start:'6 ديسمبر 2026',url:'https://tuwaiq.edu.sa/bootcamp/qN3Q0L95/view'},
+  {name:'جامعة الملك سعود للعلوم الصحية',start:'6 ديسمبر 2026',url:'https://tuwaiq.edu.sa/bootcamp/mz3byL4e/view'},
+  {name:'شؤون الأفراد والتجنيد',start:'13 ديسمبر 2026',url:'https://tuwaiq.edu.sa/bootcamp/od38GLjz/view'},
+  {name:'كلية الملك خالد العسكرية',start:'13 ديسمبر 2026',url:'https://tuwaiq.edu.sa/bootcamp/aqLjK3lY/view'}
+];
+const FACTS=[['المدة','أسبوع'],['الفترة','6:00 م – 9:00 م'],['الحضور','عن بعد'],['الفئة','كبار']];
+const REQS=[
+  'أن يكون من منسوبي إحدى الجهات المشاركة في المبادرة.',
+  'التسجيل عبر الرابط خلال فترة التسجيل المحددة.',
+  'الالتزام بحضور الاختبارات في المواعيد المحددة.',
+  'لا يُشترط وجود خبرة سابقة في الأمن السيبراني.',
+  'توفر جهاز حاسب آلي واتصال إنترنت مستقر للمشاركة عن بعد.'
+];
+const CHECK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>';
+const reqs=()=>`<div class="reqs"><h5>المتطلبات</h5><ul>${REQS.map(r=>`<li>${CHECK}<span>${r}</span></li>`).join('')}</ul></div>`;
+const ARROW='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>';
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const btn=(c,cls='btn',label='سجّل الآن')=>`<a class="${cls}" href="${c.url}" target="_blank" rel="noopener" aria-label="سجّل في معسكر ${esc(c.name)}">${label} ${ARROW}</a>`;
+const dl=()=>`<dl>${FACTS.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`;
+const put=(k,html)=>document.querySelectorAll(`[data-render="${k}"]`).forEach(el=>el.innerHTML=html);
+
+put('facts',FACTS.map(([k,v])=>`<span><b>${k}</b>${v}</span>`).join(''));
+
+put('a',CAMPS.map(c=>`<article class="card-a"><h4>${esc(c.name)}</h4><div class="start"><span>يبدأ</span><span class="date">${c.start}</span></div>${dl()}${btn(c)}</article>`).join(''));
+
+put('b',CAMPS.map((c,i)=>`<div class="row-b"><span class="n">0${i+1}</span><h4>${esc(c.name)}</h4><span class="when">يبدأ <span class="date">${c.start}</span></span>${btn(c)}</div>`).join(''));
+
+const groups={};CAMPS.forEach(c=>(groups[c.start]??=[]).push(c));
+put('c',Object.entries(groups).map(([d,list])=>`<div class="group-c"><div class="g-head"><span>يبدأ</span><span class="date">${d}</span></div><ul>${list.map(c=>`<li><h4>${esc(c.name)}</h4>${btn(c,'btn btn-ghost','سجّل')}</li>`).join('')}</ul></div>`).join(''));
+
+const chips=document.querySelector('[data-render="d-chips"]');
+const panel=document.querySelector('[data-render="d-panel"]');
+chips.innerHTML=CAMPS.map((c,i)=>`<button type="button" class="chip" aria-pressed="${i===0}" data-i="${i}">${esc(c.name)}<small>${c.start}</small></button>`).join('');
+function show(i){
+  const c=CAMPS[i];
+  chips.querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.i===i)));
+  panel.innerHTML=`<h4>${esc(c.name)}</h4><div class="start"><span class="k">يبدأ</span><span class="date">${c.start}</span></div>${dl()}${reqs()}${btn(c)}`;
+}
+chips.addEventListener('click',e=>{
+  const b=e.target.closest('.chip');if(!b)return;
+  show(+b.dataset.i);
+  if(matchMedia('(max-width:760px)').matches){
+    const top=panel.getBoundingClientRect().top;
+    if(top>innerHeight*0.6)panel.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});
+  }
+});
+show(0);
+</script>
+</body>
+</html>

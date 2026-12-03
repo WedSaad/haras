@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>معاينة صورة المشاركة والأيقونة</title>
+<link rel="icon" type="image/png" sizes="96x96" href="./favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* صفحة داخلية للمعاينة فقط: شكل تقريبي لظهور الرابط عند مشاركته، وللأيقونة بمقاساتها */
+  *{box-sizing:border-box}
+  body{margin:0;background:#e9e3d8;color:#0a2a27;font:400 1rem/1.7 'IBM Plex Sans Arabic',system-ui,sans-serif}
+  .wrap{max-width:1180px;margin-inline:auto;padding:26px 20px 48px}
+  h1{margin:0;font-size:1.3rem;font-weight:500}
+  h2{margin:0 0 12px;font-size:1.02rem;font-weight:600}
+  .sub{margin:2px 0 0;color:#4d6461;font-size:.92rem}
+  .grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:26px;margin-top:22px;align-items:start}
+  .box{background:#f6f2ea;border:1px solid rgba(0,99,93,.14);border-radius:18px;padding:18px}
+  .og{display:block;width:100%;height:auto;border-radius:10px}
+  .note{margin:10px 0 0;font-size:.86rem;color:#4d6461}
+  /* بطاقة رابط كبيرة */
+  .card{max-width:420px;background:#fff;border-radius:14px;overflow:hidden;border:1px solid rgba(10,42,39,.1)}
+  .card img{display:block;width:100%;aspect-ratio:1200/630;object-fit:cover}
+  .card-t{padding:10px 14px 12px}
+  .card-t b{display:block;font-weight:600;font-size:.98rem;line-height:1.5}
+  .card-t span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:.86rem;line-height:1.6;color:#4d6461}
+  .card-t small{display:block;margin-top:4px;font-size:.78rem;color:#6b8480;direction:ltr;text-align:right}
+  /* بطاقة صغيرة بصورة مربعة (بعض التطبيقات تقصّ منتصف الصورة) */
+  .mini-card{display:flex;gap:12px;max-width:420px;background:#fff;border-radius:14px;overflow:hidden;border:1px solid rgba(10,42,39,.1);margin-top:16px}
+  .mini-card img{flex:none;width:104px;height:104px;object-fit:cover}
+  .mini-card .card-t{padding:10px 0 10px 12px;min-width:0}
+  /* الأيقونة */
+  .icons{display:flex;flex-wrap:wrap;align-items:flex-end;gap:22px}
+  .icons figure{margin:0;display:grid;justify-items:center;gap:6px;font-size:.78rem;color:#4d6461}
+  .icons img{display:block}
+  .app{border-radius:22%}
+  .tab{display:flex;align-items:center;gap:8px;width:250px;max-width:100%;padding:8px 12px;border-radius:10px 10px 0 0;font-size:.82rem;white-space:nowrap;overflow:hidden}
+  .tab img{flex:none;width:16px;height:16px}
+  .tab span{overflow:hidden;text-overflow:ellipsis}
+  .tab.light{background:#fff;color:#1f2937}
+  .tab.dark{background:#2b2f36;color:#e5e7eb}
+  .tabs{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px;padding:12px 12px 0;background:#cfd6d4;border-radius:12px}
+  .tabs.d{background:#15181d}
+  @media (max-width:860px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>معاينة صورة المشاركة والأيقونة</h1>
+  <p class="sub">للمعاينة فقط قبل الرفع. شكل البطاقات تقريبي، وكل تطبيق يعرضها بطريقته</p>
+  <div class="grid">
+    <section class="box">
+      <h2>صورة المشاركة — 1200×630</h2>
+      <img class="og" src="./og.jpg" alt="صورة المشاركة">
+      <p class="note">العنوان والدرع والشعاران كلها داخل المربع الأوسط، فتبقى ظاهرة حتى لو قصّ التطبيق الصورة مربعة</p>
+    </section>
+    <section class="box">
+      <h2>كيف يظهر الرابط عند مشاركته</h2>
+      <div class="card">
+        <img src="./og.jpg" alt="">
+        <div class="card-t"><b>مبادرة استكشاف المواهب السيبرانية</b><span>مبادرة لاكتشاف المواهب السيبرانية داخل وزارة الحرس الوطني وتصنيف جداراتها وتوجيهها لمسارات تطوير فردية، وفق إطار «سيوف» الوطني</span><small>cyber-talents-preview.netlify.app</small></div>
+      </div>
+      <div class="mini-card">
+        <img src="./og.jpg" alt="">
+        <div class="card-t"><b>مبادرة استكشاف المواهب السيبرانية</b><span>مبادرة لاكتشاف المواهب السيبرانية داخل وزارة الحرس الوطني وتصنيف جداراتها وتوجيهها لمسارات تطوير فردية</span><small>cyber-talents-preview.netlify.app</small></div>
+      </div>
+    </section>
+  </div>
+  <section class="box" style="margin-top:26px">
+    <h2>الأيقونة</h2>
+    <div class="icons">
+      <figure><img src="./favicon.png" width="16" height="16" alt=""><figcaption>16</figcaption></figure>
+      <figure><img src="./favicon.png" width="32" height="32" alt=""><figcaption>32</figcaption></figure>
+      <figure><img src="./favicon.png" width="48" height="48" alt=""><figcaption>48</figcaption></figure>
+      <figure><img src="./favicon.png" width="96" height="96" alt=""><figcaption>96</figcaption></figure>
+      <figure><img class="app" src="./apple-touch-icon.png" width="120" height="120" alt=""><figcaption>أيقونة الشاشة الرئيسية للجوال</figcaption></figure>
+    </div>
+    <div class="tabs"><div class="tab light"><img src="./favicon.png" alt=""><span>مبادرة استكشاف المواهب السيبرانية الداخلية لوزارة الحرس الوطني</span></div></div>
+    <div class="tabs d"><div class="tab dark"><img src="./favicon.png" alt=""><span>مبادرة استكشاف المواهب السيبرانية الداخلية لوزارة الحرس الوطني</span></div></div>
+  </section>
+</div>
+</body>
+</html>

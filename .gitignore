@@ -1,0 +1,30 @@
+# ملفات النظام والمحررات
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# الحزم والملفات المؤقتة
+node_modules/
+__pycache__/
+*.log
+
+# متغيرات البيئة والأسرار
+.env
+.env.*
+
+# ناتج البناء — يُولَّد من جديد عند الحاجة
+#   matrix-deploy/  ←  python3 build-matrix-deploy.py
+#   dist/           ←  node build-static.mjs
+matrix-deploy/
+dist/
+
+# حالة Netlify وإعدادات الأدوات المحلية (فيها مسارات خاصة بالجهاز)
+.netlify/
+.claude/
+
+# لقطات مراجعة التصميم (ليست جزءًا من الموقع)
+matrix/preview/
+
+# مسودة ملغاة: ثيم صفحة تفاصيل المعسكر في منصة طويق
+tuwaiq-camp/

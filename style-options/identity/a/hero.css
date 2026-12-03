@@ -1,0 +1,85 @@
+/* =====================================================================
+   خيارات الواجهة — <html data-hero="radar|circuit|shield|panel|none">
+   radar:   رادار يمسح بهدوء خلف العنوان وتضيء عليه «مواهب» كلما مر عليها
+   circuit: مسارات دوائر إلكترونية من الأطراف تمر فيها نبضات بيانات
+   shield:  درع رقمي بخطوط رفيعة يُرسم خلف العنوان
+   panel:   الواجهة بعمودين: النص، ولوحة استكشاف حيّة بجانبه
+   ===================================================================== */
+html[data-hero]:not([data-hero="none"]) .hero > .wrap{position:relative;z-index:1}
+.h-layer{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+
+/* ---------- radar ---------- */
+.h-radar{
+  position:absolute;left:50%;top:50%;width:min(94vw,820px);aspect-ratio:1;translate:-50% -44%;border-radius:50%;
+  -webkit-mask-image:radial-gradient(circle closest-side,#000 62%,transparent 100%);
+  mask-image:radial-gradient(circle closest-side,#000 62%,transparent 100%);
+}
+.h-radar .rings{
+  position:absolute;inset:0;border-radius:50%;
+  background:repeating-radial-gradient(circle closest-side,transparent 0 calc(16.66% - 1px),color-mix(in srgb,var(--green-bright) 16%,transparent) calc(16.66% - 1px) 16.66%);
+}
+.h-radar .axis{position:absolute;inset:0}
+.h-radar .axis::before,.h-radar .axis::after{content:"";position:absolute;background:color-mix(in srgb,var(--green-bright) 10%,transparent)}
+.h-radar .axis::before{left:0;right:0;top:50%;height:1px}
+.h-radar .axis::after{top:0;bottom:0;left:50%;width:1px}
+.h-radar .sweep{
+  position:absolute;inset:0;border-radius:50%;
+  background:conic-gradient(transparent 0 72%,color-mix(in srgb,var(--green-bright) 26%,transparent) 100%);
+  animation:h-spin 7s linear infinite;
+}
+@keyframes h-spin{to{rotate:360deg}}
+.h-blip{
+  position:absolute;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:var(--green-bright);
+  box-shadow:0 0 0 4px color-mix(in srgb,var(--green-bright) 18%,transparent),0 0 16px var(--green-bright);
+  opacity:0;animation:h-blip 7s ease-out infinite;
+}
+.h-blip.gold{background:var(--gold);box-shadow:0 0 0 4px color-mix(in srgb,var(--gold) 20%,transparent),0 0 16px var(--gold)}
+@keyframes h-blip{0%{opacity:1;scale:1.3}35%{opacity:.35;scale:1}100%{opacity:0;scale:.9}}
+
+/* ---------- circuit ---------- */
+.h-circuit{position:absolute;inset:0;width:100%;height:100%}
+.h-circuit .trace{fill:none;stroke:color-mix(in srgb,var(--green-bright) 38%,transparent);stroke-width:1.5;stroke-dasharray:1;stroke-dashoffset:1;animation:h-draw 1.8s cubic-bezier(.5,0,.2,1) forwards}
+.h-circuit .pad{fill:var(--paper,#020806);stroke:color-mix(in srgb,var(--green-bright) 55%,transparent);stroke-width:1.2;opacity:0;animation:h-fade .4s ease forwards}
+.h-circuit .pulse{fill:none;stroke:var(--green-bright);stroke-width:2;stroke-linecap:round;stroke-dasharray:.05 1;stroke-dashoffset:1.05;filter:drop-shadow(0 0 4px var(--green-bright));animation:h-pulse 3.6s linear infinite}
+.h-circuit .pulse.cyan{stroke:var(--cyan);filter:drop-shadow(0 0 4px var(--cyan))}
+@keyframes h-draw{to{stroke-dashoffset:0}}
+@keyframes h-fade{to{opacity:1}}
+@keyframes h-pulse{to{stroke-dashoffset:0}}
+
+/* ---------- shield ---------- */
+.h-shield{position:absolute;left:50%;top:50%;height:min(86%,720px);aspect-ratio:200/240;translate:-50% -46%}
+.h-shield path,.h-shield circle,.h-shield line{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.h-shield .outer{stroke:color-mix(in srgb,var(--green-bright) 30%,transparent);stroke-width:1.4}
+.h-shield .inner{stroke:color-mix(in srgb,var(--cyan) 16%,transparent);stroke-width:1}
+.h-shield .net{stroke:color-mix(in srgb,var(--green-bright) 12%,transparent);stroke-width:.8}
+.h-shield .node{fill:var(--paper,#020806);stroke:color-mix(in srgb,var(--green-bright) 40%,transparent);stroke-width:1}
+.h-shield .draw{stroke-dasharray:1;stroke-dashoffset:1;animation:h-draw 2.4s cubic-bezier(.5,0,.2,1) forwards}
+.h-shield .run{stroke:var(--green-bright);stroke-width:2;stroke-dasharray:.06 1;stroke-dashoffset:1.06;filter:drop-shadow(0 0 5px var(--green-bright));animation:h-pulse 6s linear 2.4s infinite;opacity:.9}
+
+/* ---------- panel ---------- */
+html[data-hero="panel"] .hero{text-align:start!important}
+@media (min-width:981px){
+  html[data-hero="panel"] .hero > .wrap{
+    display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);column-gap:clamp(36px,5vw,72px);align-items:center;max-width:1240px;
+  }
+  html[data-hero="panel"] .hero > .wrap > *{grid-column:1}
+  html[data-hero="panel"] #liveScreen{grid-column:2;grid-row:1 / span 4}
+}
+html[data-hero="panel"] .hero h1{margin:0 0 18px!important;max-width:14ch}
+html[data-hero="panel"] .hero .lede{margin:0!important;max-width:46ch}
+html[data-hero="panel"] .hero .lede br{display:none}
+html[data-hero="panel"] .hero-actions{justify-content:flex-start!important}
+html[data-hero="panel"] #liveScreen{display:block!important;margin:0;text-align:start}
+html[data-hero="panel"] #liveScreen .screen-body{grid-template-columns:1fr!important;gap:22px;padding:clamp(20px,2.6vw,30px)}
+html[data-hero="panel"] #liveScreen .screen-side{border-inline-start:0!important;padding-inline-start:0!important;border-top:1px solid var(--line-soft);padding-top:18px;flex-direction:row!important;gap:24px}
+html[data-hero="panel"] #liveScreen .screen-side .sstat{flex:1}
+@media (max-width:980px){html[data-hero="panel"] #liveScreen{margin-top:40px}}
+
+@media (prefers-reduced-motion:reduce){
+  .h-radar .sweep,.h-blip,.h-circuit .pulse,.h-shield .run{animation:none}
+  .h-blip{opacity:.6}
+  .h-circuit .trace,.h-shield .draw{animation:none;stroke-dashoffset:0}
+  .h-circuit .pad{animation:none;opacity:1}
+}
+html[data-hero="panel"] .hero h1{font-size:clamp(2.3rem,4.4vw,4rem)!important;line-height:1.18!important}
+html[data-hero="panel"] .hero h1 .hl{white-space:normal!important}

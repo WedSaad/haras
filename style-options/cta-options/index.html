@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-style="blend">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>خيارات قسم الدعوة الأخيرة</title>
+<link rel="icon" type="image/png" href="../../favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../cyber-v2.css">
+<link rel="stylesheet" href="../../blend.css">
+<style>
+body{padding:40px 0 80px}
+.wrap{max-width:1180px;margin-inline:auto;padding-inline:clamp(16px,4vw,40px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-weight:600;padding:15px 30px;border-radius:12px;text-decoration:none}
+.btn svg{width:16px;height:16px;flex:none}
+.page-head h1{color:#fff;font-size:clamp(1.5rem,3vw,2rem)}
+.opt{margin-top:64px}
+.opt-label{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin-bottom:18px;padding-bottom:12px;border-bottom:1px solid var(--line-soft)}
+.opt-label b{color:var(--green-bright);font-size:1rem}
+.opt-label span{color:var(--faint);font-size:.9rem}
+.h{color:#fff;font-weight:700;letter-spacing:-.02em;line-height:1.15}
+.sub{color:var(--body);font-size:1.05rem;max-width:52ch}
+.eyebrow{display:inline-block;font-size:.85rem;color:var(--green-bright);margin-bottom:12px}
+
+/* هـ — المواعيد القادمة */
+.e-wrap{display:grid;gap:34px;padding-block:clamp(40px,6vw,72px)}
+.e-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px}
+.e-head .h{font-size:clamp(1.9rem,4vw,3rem)}
+.e-line{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;padding-top:34px}
+.e-line::before{content:"";position:absolute;top:10px;inset-inline:0;height:2px;background:linear-gradient(270deg,var(--green-bright),var(--cyan),transparent)}
+.e-stop{position:relative}
+.e-stop::before{content:"";position:absolute;top:-30px;inset-inline-start:0;width:14px;height:14px;border-radius:50%;background:var(--green-bright);box-shadow:0 0 0 6px color-mix(in srgb,var(--green-bright) 15%,transparent)}
+.e-stop .date{display:block;color:var(--gold);font-size:clamp(1.4rem,2.6vw,1.9rem);font-weight:700;margin-bottom:12px}
+.e-stop ul{list-style:none;display:grid;gap:8px;margin:0;padding:0}
+.e-stop li a{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 16px;border-radius:12px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.02);color:var(--ink);text-decoration:none;font-weight:500;transition:border-color .2s,background .2s}
+.e-stop li a span{color:var(--green-bright);font-size:.88rem;white-space:nowrap}
+@media (hover:hover){.e-stop li a:hover{border-color:var(--green-bright);background:rgba(66,245,161,.05)}}
+.e-stop li a:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+@media (max-width:760px){.e-line{grid-template-columns:1fr;gap:40px}}
+
+/* و — أسئلة سريعة + زر */
+.f-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(28px,5vw,64px);align-items:start;padding-block:clamp(40px,6vw,72px)}
+.f-grid .h{font-size:clamp(1.9rem,4vw,3rem);margin-bottom:14px}
+.f-grid .btn{margin-top:26px}
+.f-faq{display:grid;gap:10px}
+.f-faq details{border:1px solid rgba(255,255,255,.08);border-radius:12px;background:rgba(255,255,255,.02);transition:border-color .2s}
+.f-faq details[open]{border-color:color-mix(in srgb,var(--green-bright) 45%,transparent)}
+.f-faq summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:14px;padding:16px 18px;color:var(--ink);font-weight:600;cursor:pointer}
+.f-faq summary::-webkit-details-marker{display:none}
+.f-faq summary::after{content:"+";font-size:1.3rem;color:var(--green-bright);transition:rotate .2s}
+.f-faq details[open] summary::after{rotate:45deg}
+.f-faq summary:focus-visible{outline:2px solid var(--cyan);outline-offset:2px;border-radius:12px}
+.f-faq p{padding:0 18px 16px;color:var(--body);font-size:.95rem}
+@media (max-width:860px){.f-grid{grid-template-columns:1fr}}
+
+/* ز — شعار الوزارة كعلامة مائية */
+.g-band{position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:center;gap:32px;padding:clamp(36px,6vw,72px);border-radius:24px;border:1px solid var(--line);background:linear-gradient(135deg,rgba(6,22,18,.9),rgba(3,10,8,.9))}
+.g-band img{position:absolute;inset-inline-end:-6%;top:50%;translate:0 -50%;height:150%;opacity:.07;filter:grayscale(1) brightness(2);pointer-events:none}
+.g-band .h{font-size:clamp(2rem,4.6vw,3.4rem);margin-bottom:14px;position:relative}
+.g-band .sub{position:relative}
+.g-side{position:relative;display:grid;gap:14px;justify-items:start}
+.g-side .meta{display:flex;flex-wrap:wrap;gap:8px}
+.g-side .meta span{padding:6px 12px;border-radius:999px;border:1px solid var(--line);font-size:.85rem;color:var(--ink)}
+@media (max-width:860px){.g-band{grid-template-columns:1fr}}
+
+/* ح — شريط بسيط فوق التذييل */
+.h-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px 28px;padding:26px 0;border-block:1px solid var(--line-soft)}
+.h-bar .txt{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.h-bar .dot{width:10px;height:10px;border-radius:50%;background:var(--green-bright);box-shadow:0 0 0 0 color-mix(in srgb,var(--green-bright) 60%,transparent);animation:hb 2s ease-out infinite}
+@keyframes hb{to{box-shadow:0 0 0 12px transparent}}
+.h-bar b{color:#fff;font-size:clamp(1.15rem,2.2vw,1.45rem)}
+.h-bar small{color:var(--faint);font-size:.95rem}
+.h-bar .acts{display:flex;gap:12px;flex-wrap:wrap}
+.btn-ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+@media (hover:hover){.btn-ghost:hover{border-color:var(--green-bright)}}
+@media (prefers-reduced-motion:reduce){.h-bar .dot{animation:none}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="page-head">
+    <h1>خيارات قسم الدعوة الأخيرة</h1>
+    <p class="sub">أربع أفكار جديدة بدل «طوّر قدراتك». كلها بألوان الموقع، والروابط والأزرار تشتغل.</p>
+  </header>
+
+  <!-- هـ -->
+  <div class="opt">
+    <div class="opt-label"><b>هـ — المواعيد القادمة</b><span>خط زمني صغير بالدفعتين، وتحت كل تاريخ جهاته بروابط تسجيل مباشرة</span></div>
+    <section class="e-wrap">
+      <div class="e-head">
+        <div><span class="eyebrow">ديسمبر 2026</span><h2 class="h">المعسكرات القادمة</h2></div>
+        <p class="sub">كل المعسكرات عن بعد، لمدة أسبوع، من 6 إلى 9 مساءً.</p>
+      </div>
+      <div class="e-line" data-e></div>
+    </section>
+  </div>
+
+  <!-- و -->
+  <div class="opt">
+    <div class="opt-label"><b>و — أسئلة سريعة وزر التسجيل</b><span>يجاوب على آخر تردد عند الزائر قبل ما يسجّل</span></div>
+    <section class="f-grid">
+      <div>
+        <span class="eyebrow">قبل ما تسجّل</span>
+        <h2 class="h">كل اللي تحتاج تعرفه</h2>
+        <p class="sub">إذا عندك سؤال غير هذي، تفاصيل الاختبار كاملة في صفحة «الاختبار».</p>
+        <a href="../blend-glow/index.html#camps" class="btn btn-primary">سجّل الآن <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></a>
+      </div>
+      <div class="f-faq">
+        <details open><summary>هل أحتاج خبرة سابقة في الأمن السيبراني؟</summary><p>لا، المبادرة لمنسوبي الجهات المشاركة بدون اشتراط خبرة سابقة.</p></details>
+        <details><summary>كم مدة المعسكر ووقته؟</summary><p>أسبوع واحد، عن بعد، من الساعة 6 إلى 9 مساءً.</p></details>
+        <details><summary>وش أحتاج عشان أشارك؟</summary><p>جهاز حاسب آلي واتصال إنترنت مستقر، والتسجيل خلال فترة التسجيل المحددة.</p></details>
+        <details><summary>كيف يكون الاختبار؟</summary><p>اختبار إلكتروني عن بعد، وتصلك بيانات الدخول برسالة نصية قبل موعده.</p></details>
+      </div>
+    </section>
+  </div>
+
+  <!-- ز -->
+  <div class="opt">
+    <div class="opt-label"><b>ز — شعار الوزارة كعلامة مائية</b><span>رسمي وهادئ، ويربط الدعوة بهوية الجهة</span></div>
+    <section class="g-band">
+      <img src="../../guard-ng-mark-sm.png" alt="" aria-hidden="true">
+      <div>
+        <h2 class="h">مواهبنا السيبرانية<br>درع الوطن الرقمي</h2>
+        <p class="sub">انضم لمبادرة وزارة الحرس الوطني بالشراكة مع أكاديمية طويق لاكتشاف المواهب وتطويرها.</p>
+      </div>
+      <div class="g-side">
+        <div class="meta"><span>عن بعد</span><span>أسبوع</span><span>6–9 م</span></div>
+        <a href="../blend-glow/index.html#camps" class="btn btn-primary">اختر معسكر جهتك <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></a>
+      </div>
+    </section>
+  </div>
+
+  <!-- ح -->
+  <div class="opt">
+    <div class="opt-label"><b>ح — شريط بسيط فوق التذييل</b><span>الأخف: سطر واحد مع زرين، بدون قسم كامل</span></div>
+    <section class="h-bar">
+      <div class="txt"><i class="dot" aria-hidden="true"></i><b>التسجيل مفتوح الآن</b><small>أقرب معسكر يبدأ 6 ديسمبر</small></div>
+      <div class="acts">
+        <a href="../../exam.html" class="btn btn-ghost">آلية الاختبار</a>
+        <a href="../blend-glow/index.html#camps" class="btn btn-primary">سجّل الآن <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<script>
+const GROUPS=[
+  {date:'6 ديسمبر',camps:[['الشؤون الصحية بوزارة الحرس الوطني','https://tuwaiq.edu.sa/bootcamp/qN3Q0L95/view'],['جامعة الملك سعود للعلوم الصحية','https://tuwaiq.edu.sa/bootcamp/mz3byL4e/view']]},
+  {date:'13 ديسمبر',camps:[['شؤون الأفراد والتجنيد','https://tuwaiq.edu.sa/bootcamp/od38GLjz/view'],['كلية الملك خالد العسكرية','https://tuwaiq.edu.sa/bootcamp/aqLjK3lY/view']]}
+];
+document.querySelector('[data-e]').innerHTML=GROUPS.map(g=>`<div class="e-stop"><span class="date">${g.date}</span><ul>${g.camps.map(([n,u])=>`<li><a href="${u}" target="_blank" rel="noopener" aria-label="سجّل في معسكر ${n}">${n}<span>سجّل ←</span></a></li>`).join('')}</ul></div>`).join('');
+</script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head><script src="../../_runtime/open-from-disk.js" data-key="ec06d88a-85cd-4ed0-80a0-1ced01fdbcbb"></script>
+<meta charset="UTF-8">
+<title>خيارات قسم 07 — لوحة الأثر</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --font:'IBM Plex Sans Arabic',system-ui,sans-serif;
+  --mono:'IBM Plex Mono',monospace;
+  --cyan:#45dbff; --green:#42f5a1; --ink:#f2fffa; --body:#9eb8ac;
+  --bg:#030908;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#05100c;color:var(--body);font-family:var(--font);padding:48px 24px;display:grid;gap:56px}
+h3.label{font-family:var(--mono);color:var(--cyan);font-size:.8rem;margin-bottom:16px;letter-spacing:.04em}
+section.demo{background:radial-gradient(760px 520px at 92% 14%,rgba(69,219,255,.065),transparent 72%),var(--bg);border:1px solid rgba(69,219,255,.18);border-radius:18px;padding:clamp(32px,5vw,64px)}
+.sec-head{margin-bottom:36px;max-width:640px}
+.kick{font-family:var(--mono);font-size:.74rem;color:var(--cyan);display:block;margin-bottom:10px}
+h2{color:#fff;font-size:clamp(1.5rem,2.6vw,2rem);margin-bottom:10px;line-height:1.3}
+.sec-head p{font-size:1rem;line-height:1.7}
+
+/* Option A: numbered readout list */
+.list-a{display:grid}
+.row-a{display:grid;grid-template-columns:64px 1fr;gap:20px;padding:26px 0;border-top:1px solid rgba(255,255,255,.08)}
+.row-a:last-child{border-bottom:1px solid rgba(255,255,255,.08)}
+.row-a .n{font-family:var(--mono);font-size:1.6rem;color:var(--cyan);font-weight:600}
+.row-a h4{color:#fff;font-size:1.08rem;margin-bottom:8px;font-weight:600}
+.row-a p{font-size:.92rem;line-height:1.75;max-width:60ch}
+
+/* Option B: plain cards, icon instead of chip/chart */
+.grid-b{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.08);border-radius:14px;overflow:hidden}
+.card-b{background:var(--bg);padding:30px}
+.card-b .ic{width:34px;height:34px;border-radius:9px;background:rgba(69,219,255,.1);display:grid;place-items:center;margin-bottom:16px}
+.card-b .ic svg{width:18px;height:18px;stroke:var(--cyan);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.card-b h4{color:#fff;font-size:1.05rem;margin-bottom:8px;font-weight:600}
+.card-b p{font-size:.9rem;line-height:1.75}
+</style>
+</head>
+<body>
+
+<section class="demo">
+  <h3 class="label">خيار A — قائمة مرقّمة بدون شارات ولا رسم بياني</h3>
+  <div class="sec-head">
+    <span class="kick">07</span>
+    <h2>لوحة الأثر أمام القيادة</h2>
+    <p>أثر مباشر على كفاءة الإنفاق والجاهزية والامتثال ودعم القرار.</p>
+  </div>
+  <div class="list-a">
+    <div class="row-a"><span class="n">01</span><div><h4>كفاءة الإنفاق وتوجيه الاستثمار</h4><p>الانتقال من التدريب العشوائي إلى التطوير الموجّه، لتوجيه ميزانيات التدريب حصراً لسد الفجوات الفعلية ومنع هدر الموارد.</p></div></div>
+    <div class="row-a"><span class="n">02</span><div><h4>تعزيز الجاهزية الدفاعية</h4><p>خفض المخاطر عبر سد فجوات الأدوار الحساسة وضمان الشخص المناسب في المكان المناسب بناءً على سيناريوهات محاكية للواقع.</p></div></div>
+    <div class="row-a"><span class="n">03</span><div><h4>الامتثال والتوائم الوطني</h4><p>امتثال كامل بنسبة 100% مع إطار «سيوف» ومعايير الهيئة الوطنية للأمن السيبراني (NCA)، لرفع تصنيف الوزارة في مؤشرات النضج.</p></div></div>
+    <div class="row-a"><span class="n">04</span><div><h4>دعم القرار الاستراتيجي</h4><p>تزويد القيادة بمؤشر جاهزية بشرية موثوق ومدعوم بالذكاء الاصطناعي يسهّل الإحلال والترقية وخطط الاستدامة المعرفية.</p></div></div>
+  </div>
+</section>
+
+<section class="demo">
+  <h3 class="label">خيار B — بطاقات بسيطة بأيقونة بدل الشارة والرسم البياني</h3>
+  <div class="sec-head">
+    <span class="kick">07</span>
+    <h2>لوحة الأثر أمام القيادة</h2>
+    <p>أثر مباشر على كفاءة الإنفاق والجاهزية والامتثال ودعم القرار.</p>
+  </div>
+  <div class="grid-b">
+    <div class="card-b"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></span><h4>كفاءة الإنفاق وتوجيه الاستثمار</h4><p>الانتقال من التدريب العشوائي إلى التطوير الموجّه، لتوجيه ميزانيات التدريب حصراً لسد الفجوات الفعلية ومنع هدر الموارد.</p></div>
+    <div class="card-b"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 22s8-4.5 8-11V5l-8-3-8 3v6c0 6.5 8 11 8 11z"/></svg></span><h4>تعزيز الجاهزية الدفاعية</h4><p>خفض المخاطر عبر سد فجوات الأدوار الحساسة وضمان الشخص المناسب في المكان المناسب بناءً على سيناريوهات محاكية للواقع.</p></div>
+    <div class="card-b"><span class="ic"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span><h4>الامتثال والتوائم الوطني</h4><p>امتثال كامل بنسبة 100% مع إطار «سيوف» ومعايير الهيئة الوطنية للأمن السيبراني (NCA)، لرفع تصنيف الوزارة في مؤشرات النضج.</p></div>
+    <div class="card-b"><span class="ic"><svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6M3 12h6"/></svg></span><h4>دعم القرار الاستراتيجي</h4><p>تزويد القيادة بمؤشر جاهزية بشرية موثوق ومدعوم بالذكاء الاصطناعي يسهّل الإحلال والترقية وخطط الاستدامة المعرفية.</p></div>
+  </div>
+</section>
+
+</body>
+</html>

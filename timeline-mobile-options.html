@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head><script src="../../_runtime/open-from-disk.js" data-key="ec06d88a-85cd-4ed0-80a0-1ced01fdbcbb"></script>
+<meta charset="UTF-8">
+<title>خيارات التايم لاين للجوال</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--mono:'IBM Plex Mono',monospace;--font:'IBM Plex Sans Arabic',sans-serif;--cyan:#45dbff;--gold:#e3c880}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#080d0c;padding:40px 20px;display:flex;gap:28px;flex-wrap:wrap;font-family:var(--font)}
+.col{background:#030a09;border:1px solid rgba(69,219,255,.15);border-radius:14px;padding:24px 22px;width:340px}
+h3{color:#9eb8ac;font-size:.8rem;margin-bottom:18px;font-family:var(--mono)}
+.date{font-family:var(--mono);color:var(--cyan);font-size:.68rem}
+h4{color:#fff;font-size:.98rem;margin-top:4px}
+
+/* A: smaller dots, tighter spacing */
+.a-stop{display:grid;grid-template-columns:1fr 20px;column-gap:14px;padding-bottom:22px;position:relative}
+.a-stop::before{content:"";position:absolute;top:20px;bottom:-2px;right:9px;width:2px;background:rgba(69,219,255,.2)}
+.a-stop:last-child::before{display:none}
+.a-node{grid-column:2;width:20px;height:20px;border-radius:50%;background:transparent;border:2px solid var(--cyan);z-index:1}
+.a-done .a-node{background:var(--cyan)}
+.a-now .a-node{background:var(--gold);border-color:var(--gold)}
+
+/* B: numbered chip left, no big circle */
+.b-stop{display:flex;gap:12px;padding-bottom:20px;position:relative}
+.b-stop::before{content:"";position:absolute;top:26px;bottom:-2px;right:12px;width:1px;background:rgba(69,219,255,.18)}
+.b-stop:last-child::before{display:none}
+.b-chip{width:25px;height:25px;border-radius:6px;background:rgba(69,219,255,.12);border:1px solid rgba(69,219,255,.4);color:var(--cyan);font-family:var(--mono);font-size:.68rem;display:grid;place-items:center;flex-shrink:0}
+.b-now .b-chip{background:var(--gold);border-color:var(--gold);color:#241800}
+
+/* C: compact single-line rows, tiny dot inline with date */
+.c-stop{padding-bottom:16px;border-bottom:1px solid rgba(255,255,255,.06);margin-bottom:16px}
+.c-stop:last-child{border:0}
+.c-top{display:flex;align-items:center;gap:8px}
+.c-dot{width:9px;height:9px;border-radius:50%;background:var(--cyan)}
+.c-now .c-dot{background:var(--gold);box-shadow:0 0 8px var(--gold)}
+.c-stop h4{margin-top:6px;font-size:.92rem}
+</style>
+</head>
+<body>
+
+<div class="col">
+<h3>خيار A — نقاط أصغر (20px) مع خط رفيع متصل</h3>
+<div class="a-stop a-done"><div><span class="date">12 JUL 2026</span><h4>التخطيط وتصميم المبادرة</h4></div><span class="a-node"></span></div>
+<div class="a-stop a-done"><div><span class="date">17 JUL 2026</span><h4>إعداد الاختبارات والسيناريوهات</h4></div><span class="a-node"></span></div>
+<div class="a-stop a-done"><div><span class="date">19 JUL 2026</span><h4>إطلاق التسجيل</h4></div><span class="a-node"></span></div>
+<div class="a-stop a-now"><div><span class="date" style="color:var(--gold)">04 AUG 2026</span><h4>إعلان المخرجات</h4></div><span class="a-node"></span></div>
+</div>
+
+<div class="col">
+<h3>خيار B — مربعات مرقّمة بدل الدوائر المضيئة</h3>
+<div class="b-stop"><span class="b-chip">١</span><div><span class="date">12 JUL 2026</span><h4>التخطيط وتصميم المبادرة</h4></div></div>
+<div class="b-stop"><span class="b-chip">٢</span><div><span class="date">17 JUL 2026</span><h4>إعداد الاختبارات والسيناريوهات</h4></div></div>
+<div class="b-stop"><span class="b-chip">٣</span><div><span class="date">19 JUL 2026</span><h4>إطلاق التسجيل</h4></div></div>
+<div class="b-stop b-now"><span class="b-chip">٦</span><div><span class="date" style="color:var(--gold)">04 AUG 2026</span><h4>إعلان المخرجات</h4></div></div>
+</div>
+
+<div class="col">
+<h3>خيار C — صفوف مدمجة، نقطة صغيرة جدًا بجانب التاريخ، بدون خط عمودي</h3>
+<div class="c-stop"><div class="c-top"><span class="c-dot"></span><span class="date">12 JUL 2026</span></div><h4>التخطيط وتصميم المبادرة</h4></div>
+<div class="c-stop"><div class="c-top"><span class="c-dot"></span><span class="date">17 JUL 2026</span></div><h4>إعداد الاختبارات والسيناريوهات</h4></div>
+<div class="c-stop"><div class="c-top"><span class="c-dot"></span><span class="date">19 JUL 2026</span></div><h4>إطلاق التسجيل</h4></div>
+<div class="c-stop c-now"><div class="c-top"><span class="c-dot"></span><span class="date" style="color:var(--gold)">04 AUG 2026</span></div><h4>إعلان المخرجات</h4></div>
+</div>
+
+</body>
+</html>

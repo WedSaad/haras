@@ -1,0 +1,115 @@
+/* =====================================================================
+   طبقة الحركة — المستوى يُحدَّد بـ <html data-motion="1|2|3">
+   1: نقاط الأقسام + عداد التحميل + العد التنازلي
+   2: + حركة مرتبطة بالتمرير (الواجهة، العناوين، خط الرحلة)
+   3: + مشهد ثلاثي الأبعاد ثابت خلف المحتوى
+   ===================================================================== */
+
+/* ---------- 1. عداد التحميل ---------- */
+.m-pct{
+  margin-top:18px;font-family:var(--mono);font-size:clamp(2.4rem,6vw,3.6rem);font-weight:600;
+  color:var(--green-bright);letter-spacing:-.02em;line-height:1;text-align:center;direction:ltr;
+}
+.m-pct small{font-size:.45em;margin-inline-start:4px;color:var(--body)}
+
+/* ---------- 1. نقاط التنقل بين الأقسام ---------- */
+.m-dots{
+  position:fixed;z-index:190;inset-inline-end:22px;top:50%;translate:0 -50%;
+  display:grid;gap:6px;padding:10px 6px;border-radius:999px;
+  background:rgba(2,8,6,.55);border:1px solid var(--line-soft);backdrop-filter:blur(10px);
+}
+.m-dots a{
+  position:relative;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;
+  color:var(--faint);text-decoration:none;
+}
+.m-dots a i{width:7px;height:7px;border-radius:50%;background:currentColor;transition:transform .25s,background .25s,box-shadow .25s}
+.m-dots a span{
+  position:absolute;inset-inline-end:calc(100% + 10px);top:50%;translate:0 -50%;white-space:nowrap;
+  font-size:.8rem;color:var(--ink);background:rgba(3,12,10,.92);border:1px solid var(--line);
+  border-radius:8px;padding:4px 10px;opacity:0;pointer-events:none;transition:opacity .2s,translate .2s;
+}
+.m-dots a:hover span,.m-dots a:focus-visible span{opacity:1;translate:-4px -50%}
+.m-dots a[aria-current="true"]{color:var(--green-bright)}
+.m-dots a[aria-current="true"] i{transform:scale(1.6);box-shadow:0 0 12px var(--green-bright)}
+.m-dots a:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+@media (max-width:900px){.m-dots{display:none}}
+
+/* ---------- 1. العد التنازلي ---------- */
+.m-countdown{
+  position:fixed;z-index:180;inset-inline-start:auto;inset-inline-end:22px;bottom:22px;
+  display:flex;align-items:center;gap:14px;padding:10px 12px 10px 14px;border-radius:14px;
+  background:rgba(3,12,10,.92);border:1px solid var(--line);backdrop-filter:blur(12px);
+  box-shadow:0 18px 40px rgba(0,0,0,.35);color:var(--body);font-size:.86rem;
+  transition:opacity .3s,translate .3s;
+}
+.m-countdown[hidden]{display:none}
+.m-countdown .m-cd-label{line-height:1.4}
+.m-countdown .m-cd-label b{display:block;color:var(--ink);font-size:.92rem}
+.m-countdown .m-cd-units{display:flex;gap:6px;direction:rtl}
+.m-countdown .m-cd-units span{
+  display:grid;place-items:center;min-width:46px;padding:4px 6px;border-radius:8px;
+  background:rgba(255,255,255,.04);border:1px solid var(--line-soft);
+}
+.m-countdown .m-cd-units strong{font-family:var(--mono);color:var(--gold);font-size:1.1rem;line-height:1.2}
+.m-countdown .m-cd-units small{font-size:.7rem;color:var(--faint)}
+.m-countdown a{color:var(--green-bright);font-weight:600;text-decoration:none;white-space:nowrap}
+.m-countdown a:hover{text-decoration:underline}
+.m-countdown button{
+  display:grid;place-items:center;width:28px;height:28px;border:0;border-radius:8px;cursor:pointer;
+  background:transparent;color:var(--faint);font-size:1.1rem;line-height:1;
+}
+.m-countdown button:hover{background:rgba(255,255,255,.06);color:var(--ink)}
+.m-countdown a:focus-visible,.m-countdown button:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+@media (max-width:900px){
+  .m-countdown{inset-inline:12px;bottom:12px;justify-content:space-between;gap:10px;padding:8px 8px 8px 12px}
+  .m-countdown .m-cd-label b{font-size:.84rem}
+  .m-countdown .m-cd-label span{display:none}
+  .m-countdown .m-cd-units span{min-width:40px}
+}
+
+/* ---------- 2. عناوين تظهر كلمة كلمة ---------- */
+html[data-motion="2"] .sec-head h2 .m-w,
+html[data-motion="3"] .sec-head h2 .m-w{
+  display:inline-block;opacity:0;transform:translateY(.55em);filter:blur(4px);
+  transition:opacity .55s ease,transform .65s cubic-bezier(.2,.7,.15,1),filter .5s;
+  transition-delay:calc(var(--i) * 70ms + 120ms);
+}
+html[data-motion="2"] .sec-head.in h2 .m-w,
+html[data-motion="3"] .sec-head.in h2 .m-w{opacity:1;transform:none;filter:none}
+
+/* ---------- 2. خط الرحلة يمتد مع التمرير ---------- */
+.m-jline{
+  position:absolute;inset-inline:0;top:-22px;height:2px;border-radius:2px;
+  background:rgba(255,255,255,.07);overflow:hidden;
+}
+.m-jline i{
+  position:absolute;inset:0;transform-origin:right center;transform:scaleX(var(--p,0));
+  background:linear-gradient(270deg,var(--green-bright),var(--cyan));box-shadow:0 0 12px var(--green-bright);
+}
+html[data-motion="2"] .jstep,html[data-motion="3"] .jstep{transition:border-color .4s,opacity .4s,transform .4s}
+html[data-motion="2"] .jstep:not(.m-on),html[data-motion="3"] .jstep:not(.m-on){opacity:.45}
+html[data-motion="2"] .jstep.m-on,html[data-motion="3"] .jstep.m-on{border-color:var(--green-bright)}
+@media (max-width:900px){.m-jline{display:none}}
+
+/* ---------- 3. المشهد ثلاثي الأبعاد ---------- */
+#m-scene{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.9}
+@media (max-width:760px){#m-scene{opacity:.4}}
+html[data-motion="3"] #cyberParticles{display:none}
+/* خلفية واحدة لكل الأقسام عشان يبان المشهد بدون فواصل */
+html[data-motion="3"] main > section,
+html[data-motion="3"] main > .tl-band,
+html[data-motion="3"] main > .tl-band > section,
+html[data-motion="3"] main > .tiers-band,
+html[data-motion="3"] main > .tiers-band > section,
+html[data-motion="3"] #summary,html[data-motion="3"] #camps,html[data-motion="3"] #objectives,
+html[data-motion="3"] #journey,html[data-motion="3"] #value,html[data-motion="3"] #register{
+  background:none!important;border-block:0!important;box-shadow:none!important;
+}
+
+/* ---------- تقليل الحركة ---------- */
+@media (prefers-reduced-motion:reduce){
+  .sec-head h2 .m-w{opacity:1!important;transform:none!important;filter:none!important;transition:none!important}
+  .m-jline i{transition:none}
+  .jstep{opacity:1!important}
+  #m-scene{display:none}
+}

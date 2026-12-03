@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head><script src="../../_runtime/open-from-disk.js" data-key="ec06d88a-85cd-4ed0-80a0-1ced01fdbcbb"></script>
+<meta charset="UTF-8">
+<title>خيارات أهدأ للهيرو والخط الزمني</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --font:'IBM Plex Sans Arabic',system-ui,sans-serif; --mono:'IBM Plex Mono',monospace;
+  --green:#42f5a1; --gold:#e3c880; --ink:#f2fffa; --body:#9eb8ac; --bg:#040a08;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#05100c;color:var(--body);font-family:var(--font);padding:48px 24px;display:grid;gap:64px}
+h3.label{font-family:var(--mono);color:var(--body);font-size:.8rem;margin-bottom:16px;letter-spacing:.04em}
+.demo{background:var(--bg);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:clamp(40px,6vw,88px);position:relative;overflow:hidden}
+h1{color:#fff;font-size:clamp(2rem,3.6vw,3rem);line-height:1.4;letter-spacing:-.01em;margin-bottom:20px}
+.hl{color:var(--green)}
+.lede{font-size:1.02rem;line-height:1.85;max-width:62ch;color:var(--body);margin-bottom:32px}
+.btn{display:inline-flex;align-items:center;gap:8px;font-weight:600;padding:14px 28px;border-radius:10px;font-size:.94rem;text-decoration:none}
+.btn-primary{background:var(--green);color:#022016}
+.btn-ghost{border:1.5px solid rgba(255,255,255,.18);color:#fff}
+.actions{display:flex;gap:14px;margin-bottom:38px}
+.kick{font-family:var(--mono);font-size:.7rem;color:var(--gold);display:block;margin-bottom:16px;letter-spacing:.06em}
+.audience{display:flex;gap:10px;flex-wrap:wrap}
+.audience span{font-size:.8rem;padding:7px 16px;border:1px solid rgba(255,255,255,.12);border-radius:100px;color:#cfe4da}
+
+/* subtle radar bg, dimmed */
+.rings{position:absolute;inset:0;opacity:.12;background:
+  repeating-radial-gradient(circle at 100% 0%,transparent 0 60px,rgba(255,255,255,.4) 60px 61px);
+  pointer-events:none}
+
+/* Timeline: same metro concept, calmer palette + consistent rhythm */
+.tl-wrap{position:relative;padding-top:10px}
+.tl-line{position:relative;height:2px;background:rgba(255,255,255,.1);margin:0 4px 34px;border-radius:4px}
+.tl-line i{position:absolute;inset-block:0;right:0;width:100%;background:var(--green);border-radius:4px}
+.tl-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:20px}
+.tl-grid .stop{text-align:center}
+.node{width:24px;height:24px;border-radius:50%;background:var(--green);display:grid;place-items:center;margin:0 auto 20px;position:relative;top:-45px}
+.node svg{width:12px;height:12px;stroke:#022016;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.date{font-family:var(--mono);font-size:.7rem;color:var(--gold);margin-bottom:6px}
+.stop h4{color:#fff;font-size:.9rem;font-weight:600;line-height:1.5}
+</style>
+</head>
+<body>
+
+<section class="demo">
+  <div class="rings"></div>
+  <h3 class="label">هيرو — خيار أهدأ 1: نفس المحتوى، خلفية شبكية مخفّفة، لون تمييز واحد (أخضر) بدل تعدد الألوان</h3>
+  <span class="kick">مبادرة داخلية · وزارة الحرس الوطني</span>
+  <h1>مبادرة استكشاف <span class="hl">المواهب السيبرانية</span> الداخلية</h1>
+  <p class="lede">منهجية وطنية لاكتشاف وتصنيف كفاءات الحماية والدفاع السيبراني، مبنية على نموذج جدارات مرتبط بإطار «سيوف» الوطني — تقييم علمي مقنّن، حوكمة متينة، ومسارات تطوير فردية.</p>
+  <div class="actions">
+    <a href="#" class="btn btn-primary">ابدأ التسجيل الداخلي</a>
+    <a href="#" class="btn btn-ghost">تعرّف على المبادرة</a>
+  </div>
+  <div class="audience">
+    <span>للمهتمين بالأمن السيبراني</span><span>للمتعاقدين</span><span>للمدنيين</span><span>للعسكريين</span>
+  </div>
+</section>
+
+<section class="demo">
+  <h3 class="label">هيرو — خيار أهدأ 2: بدون خلفية زخرفية إطلاقاً، تباعد أكبر بين العناصر لراحة القراءة</h3>
+  <span class="kick">مبادرة داخلية · وزارة الحرس الوطني</span>
+  <h1>مبادرة استكشاف <span class="hl">المواهب السيبرانية</span> الداخلية</h1>
+  <p class="lede">منهجية وطنية لاكتشاف وتصنيف كفاءات الحماية والدفاع السيبراني، مبنية على نموذج جدارات مرتبط بإطار «سيوف» الوطني — تقييم علمي مقنّن، حوكمة متينة، ومسارات تطوير فردية.</p>
+  <div class="audience" style="margin-bottom:32px">
+    <span>للمهتمين بالأمن السيبراني</span><span>للمتعاقدين</span><span>للمدنيين</span><span>للعسكريين</span>
+  </div>
+  <div class="actions" style="margin-bottom:0">
+    <a href="#" class="btn btn-primary">ابدأ التسجيل الداخلي</a>
+    <a href="#" class="btn btn-ghost">تعرّف على المبادرة</a>
+  </div>
+</section>
+
+<section class="demo">
+  <h3 class="label">الخط الزمني — خيار أهدأ 1: نفس فكرة المترو والدوائر، لون واحد ثابت وبدون توهج/نبض</h3>
+  <div class="tl-wrap">
+    <div class="tl-line"><i style="width:100%"></i></div>
+    <div class="tl-grid">
+      <div class="stop"><span class="node"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span><div class="date">12 JUL</div><h4>التخطيط وتصميم المبادرة</h4></div>
+      <div class="stop"><span class="node"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span><div class="date">17 JUL</div><h4>إعداد الاختبارات والسيناريوهات</h4></div>
+      <div class="stop"><span class="node"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span><div class="date">19 JUL</div><h4>إطلاق التسجيل</h4></div>
+      <div class="stop"><span class="node"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span><div class="date">29 JUL</div><h4>تنفيذ التقييمات</h4></div>
+      <div class="stop"><span class="node"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span><div class="date">02 AUG</div><h4>تحليل النتائج وإعداد التقارير</h4></div>
+      <div class="stop"><span class="node"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span><div class="date">04 AUG</div><h4>إعلان المخرجات</h4></div>
+    </div>
+  </div>
+</section>
+
+<section class="demo">
+  <h3 class="label">الخط الزمني — خيار أهدأ 2: نفس الشبكة، دون خط أفقي — فواصل عمودية رفيعة بين المحطات لترتيب أوضح</h3>
+  <div class="tl-grid" style="border-top:1px solid rgba(255,255,255,.1);padding-top:28px">
+    <div class="stop" style="border-inline-start:1px solid rgba(255,255,255,.1);padding-inline-start:14px"><div class="date">12 JUL</div><h4 style="margin-bottom:0">التخطيط وتصميم المبادرة</h4></div>
+    <div class="stop" style="border-inline-start:1px solid rgba(255,255,255,.1);padding-inline-start:14px"><div class="date">17 JUL</div><h4 style="margin-bottom:0">إعداد الاختبارات والسيناريوهات</h4></div>
+    <div class="stop" style="border-inline-start:1px solid rgba(255,255,255,.1);padding-inline-start:14px"><div class="date">19 JUL</div><h4 style="margin-bottom:0">إطلاق التسجيل</h4></div>
+    <div class="stop" style="border-inline-start:1px solid rgba(255,255,255,.1);padding-inline-start:14px"><div class="date">29 JUL</div><h4 style="margin-bottom:0">تنفيذ التقييمات</h4></div>
+    <div class="stop" style="border-inline-start:1px solid rgba(255,255,255,.1);padding-inline-start:14px"><div class="date">02 AUG</div><h4 style="margin-bottom:0">تحليل النتائج وإعداد التقارير</h4></div>
+    <div class="stop" style="border-inline-start:1px solid rgba(255,255,255,.1);padding-inline-start:14px"><div class="date">04 AUG</div><h4 style="margin-bottom:0">إعلان المخرجات</h4></div>
+  </div>
+</section>
+
+</body>
+</html>

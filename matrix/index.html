@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<script>/* شاشة الدخول: أول زيارة في الجلسة ومع كل تحديث للصفحة، وتُتخطّى مع «تقليل الحركة». ?intro=1 يعرضها دائمًا */
+try{var q=location.search,n=performance.getEntriesByType&&performance.getEntriesByType("navigation")[0];if((/[?&]intro=1/.test(q)||(n&&n.type==="reload")||!sessionStorage.getItem("mx-in"))&&!matchMedia("(prefers-reduced-motion: reduce)").matches&&!/[?&]motion=off/.test(q)){document.documentElement.classList.add("preload");setTimeout(function(){document.documentElement.classList.remove("preload")},6500)}}catch(e){}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مبادرة استكشاف المواهب السيبرانية الداخلية لوزارة الحرس الوطني</title>
+<meta name="description" content="مبادرة لاكتشاف المواهب السيبرانية داخل وزارة الحرس الوطني وتصنيف جداراتها وتوجيهها لمسارات تطوير فردية، وفق إطار «سيوف» الوطني.">
+<meta name="theme-color" content="#001c1a">
+<link rel="icon" type="image/png" sizes="96x96" href="./favicon.png">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<!-- بطاقة المشاركة: ملف النشر يحوّل رابطَي og:url و og:image إلى روابط كاملة -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_SA">
+<meta property="og:site_name" content="مبادرة استكشاف المواهب السيبرانية">
+<meta property="og:title" content="مبادرة استكشاف المواهب السيبرانية">
+<meta property="og:description" content="مبادرة لاكتشاف المواهب السيبرانية داخل وزارة الحرس الوطني وتصنيف جداراتها وتوجيهها لمسارات تطوير فردية، وفق إطار «سيوف» الوطني.">
+<meta property="og:url" content="./">
+<meta property="og:image" content="./og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="مبادرة استكشاف المواهب السيبرانية الداخلية لوزارة الحرس الوطني">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./matrix.css">
+</head>
+<body>
+<div class="loader" id="loader" aria-hidden="true"><canvas></canvas></div>
+<a class="skip" href="#camps">انتقل إلى الاختبارات</a>
+
+<main>
+<!-- المشهد الرئيسي: شعار من نقاط مضيئة يتبدّل شكله تلقائيًا -->
+<div class="stage-wrap" id="top" data-shapes="shield,radar,bars,routes" data-mini="shield">
+  <header class="top">
+    <div class="brand">
+      <img class="ng" src="../guard-ng-mark-sm.png" alt="شعار وزارة الحرس الوطني" width="134" height="160">
+      <i aria-hidden="true"></i>
+      <img class="tq" src="../guard-tuwaiq.png" alt="أكاديمية طويق">
+    </div>
+    <a class="top-link" href="./exam.html">آلية الاختبار</a>
+  </header>
+  <div class="stage">
+    <canvas aria-hidden="true"></canvas>
+    <div class="st">
+      <h1>مبادرة استكشاف<br><em>المواهب السيبرانية</em></h1>
+      <p class="lede">نكتشف المواهب السيبرانية، نصنّف جداراتها، ونوجّهها لمسارات تطوير فردية، بمعايير علمية دقيقة، وفق إطار «سيوف» الوطني</p>
+      <a class="pill pill-accent st-cta" href="#camps">سجّل الآن <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></a>
+    </div>
+  </div>
+</div>
+<div class="wave" data-dir="up" aria-hidden="true"></div>
+
+<!-- الاختبارات -->
+<section class="sec" id="camps" data-mini="list">
+  <div class="wrap">
+    <header class="head has-art reveal">
+      <div class="head-text">
+        <h2 class="h2">الاختبارات المتاحة <span>سجّل في اختبار جهتك مباشرة</span></h2>
+        <p class="lead">التسجيل عبر بوابة أكاديمية طويق</p>
+      </div>
+      <canvas class="art" data-shape="radar" aria-hidden="true"></canvas>
+    </header>
+    <div class="camps">
+      <ul class="camp-rows stagger" aria-label="الاختبارات حسب الجهة">
+        <li class="camp-row is-active" data-date="06/12" data-iso="2026-12-06" data-label="6 ديسمبر 2026">
+          <div class="camp-id">
+            <span class="camp-badge"><img src="./logos/health.png" alt="" width="240" height="193" loading="lazy"></span>
+            <div><h3>الشؤون الصحية بوزارة الحرس الوطني</h3><p>يبدأ 6 ديسمبر 2026</p></div>
+          </div>
+          <a class="pill pill-solid" href="https://tuwaiq.edu.sa/bootcamp/qN3Q0L95/view" target="_blank" rel="noopener" aria-label="سجّل في اختبار الشؤون الصحية بوزارة الحرس الوطني">سجّل <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></a>
+        </li>
+        <li class="camp-row" data-date="06/12" data-iso="2026-12-06" data-label="6 ديسمبر 2026">
+          <div class="camp-id">
+            <span class="camp-badge"><img src="./logos/ksau.png" alt="" width="240" height="240" loading="lazy"></span>
+            <div><h3>جامعة الملك سعود للعلوم الصحية</h3><p>يبدأ 6 ديسمبر 2026</p></div>
+          </div>
+          <a class="pill pill-solid" href="https://tuwaiq.edu.sa/bootcamp/mz3byL4e/view" target="_blank" rel="noopener" aria-label="سجّل في اختبار جامعة الملك سعود للعلوم الصحية">سجّل <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></a>
+        </li>
+        <li class="camp-row" data-date="13/12" data-iso="2026-12-13" data-label="13 ديسمبر 2026">
+          <div class="camp-id">
+            <span class="camp-badge"><img src="./logos/sang.png" alt="" width="240" height="209" loading="lazy"></span>
+            <div><h3>شؤون الأفراد والتجنيد</h3><p>يبدأ 13 ديسمبر 2026</p></div>
+          </div>
+          <a class="pill pill-solid" href="https://tuwaiq.edu.sa/bootcamp/od38GLjz/view" target="_blank" rel="noopener" aria-label="سجّل في اختبار شؤون الأفراد والتجنيد">سجّل <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></a>
+        </li>
+        <li class="camp-row" data-date="13/12" data-iso="2026-12-13" data-label="13 ديسمبر 2026">
+          <div class="camp-id">
+            <span class="camp-badge"><img src="./logos/kkmc.png" alt="" width="206" height="240" loading="lazy"></span>
+            <div><h3>كلية الملك خالد العسكرية</h3><p>يبدأ 13 ديسمبر 2026</p></div>
+          </div>
+          <a class="pill pill-solid" href="https://tuwaiq.edu.sa/bootcamp/aqLjK3lY/view" target="_blank" rel="noopener" aria-label="سجّل في اختبار كلية الملك خالد العسكرية">سجّل <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></a>
+        </li>
+      </ul>
+
+      <aside class="device reveal" aria-label="تاريخ البداية والمتطلبات">
+        <div class="device-date">
+          <div class="led-screen">
+            <canvas class="led" id="campLed" data-cols="35" data-rows="11" data-text="06/12" aria-hidden="true"></canvas>
+            <div class="led-foot"><i aria-hidden="true"></i><b class="led-date" id="campLedCap" aria-live="polite">6 ديسمبر 2026</b><span aria-hidden="true"><b></b><b></b><b></b><b></b></span></div>
+          </div>
+        </div>
+        <div class="reqs">
+          <h3>المتطلبات</h3>
+          <small>تنطبق على جميع الاختبارات</small>
+          <ul class="stagger">
+            <li><canvas class="art" data-shape="i-tick" data-n="5" data-style="led" aria-hidden="true"></canvas><span>أن يكون من منسوبي إحدى الجهات المشاركة في المبادرة</span></li>
+            <li><canvas class="art" data-shape="i-tick" data-n="5" data-style="led" aria-hidden="true"></canvas><span>التسجيل عبر الرابط خلال فترة التسجيل المحددة</span></li>
+            <li><canvas class="art" data-shape="i-tick" data-n="5" data-style="led" aria-hidden="true"></canvas><span>الالتزام بحضور الاختبارات في المواعيد المحددة</span></li>
+            <li><canvas class="art" data-shape="i-tick" data-n="5" data-style="led" aria-hidden="true"></canvas><span>لا يُشترط وجود خبرة سابقة في الأمن السيبراني</span></li>
+            <li><canvas class="art" data-shape="i-tick" data-n="5" data-style="led" aria-hidden="true"></canvas><span>توفر جهاز حاسب آلي واتصال إنترنت مستقر للمشاركة عن بعد</span></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<div class="wave" data-dir="down" aria-hidden="true"></div>
+
+<!-- ملفات الإحاطة -->
+<section class="sec dark" id="summary" data-mini="grid">
+  <div class="wrap">
+    <header class="head has-art reveal">
+      <div class="head-text">
+        <h2 class="h2">ملفات الإحاطة <span class="hl">التنفيذية</span></h2>
+        <p class="lead">ثلاثة ملفات تُجيب على أسئلة القرار: ما التحدي الذي نعالجه، وكيف نعمل، ولماذا نقيّم</p>
+      </div>
+      <canvas class="art" data-shape="arms" data-style="led" data-n="26" aria-hidden="true"></canvas>
+    </header>
+    <div class="cols3">
+      <article class="col reveal"><span class="num">01</span><h3>التوجيه والتمكين الاستراتيجي</h3><p>إعادة توجيه وتوطين المواهب، وتخصيص خطط تطويرية لسد الفجوات الفردية والمؤسسية بناءً على تقارير تفصيلية موثوقة</p></article>
+      <article class="col reveal"><span class="num">02</span><h3>المنهجية العلمية</h3><p>اختبارات تقييمية شاملة ومقننة مرتكزة على نموذج جدارات مربوط بإطار «سيوف»، تُدار وفق حوكمة متينة وضمانات فنية صارمة</p></article>
+      <article class="col reveal"><span class="num">03</span><h3>قياس دقيق وقابل للدفاع</h3><p>رصد الخطأ المعياري للقياس (SEM) وضمان العدالة بين الفئات، لبناء قرارات تطويرية دقيقة ومستدامة</p></article>
+    </div>
+  </div>
+</section>
+
+<div class="wave" data-dir="up" aria-hidden="true"></div>
+
+<!-- رحلة بناء الكفاءات -->
+<section class="sec" id="journey" data-mini="steps">
+  <div class="wrap">
+    <header class="head has-art reveal">
+      <div class="head-text">
+        <h2 class="h2">رحلة بناء الكفاءات <span>خمس مراحل متصلة</span></h2>
+        <p class="lead">تجربة متكاملة تضمن العدالة، وتربط المخرجات مباشرةً بمسارات التطوير الفردية</p>
+      </div>
+      <canvas class="art" data-shape="wings" aria-hidden="true"></canvas>
+    </header>
+    <ol class="steps stagger">
+      <li class="step"><h3>التهيئة</h3><p>تحديد المسار وتجهيز الموظف لخوض محاكاة أولية استعداداً للتقييم</p></li>
+      <li class="step"><h3>التقييم</h3><p>قياس الكفاءات عبر سيناريوهات تفاعلية تحاكي المهام الواقعية</p></li>
+      <li class="step"><h3>الدعم</h3><p>ضمان تجربة مرنة ومعالجة أي تحديات أثناء التقييم</p></li>
+      <li class="step"><h3>التمكين</h3><p>تحويل النتائج إلى صورة واضحة لنقاط القوة وفرص التحسين</p></li>
+      <li class="step"><h3>التطوير</h3><p>ربط النتائج بالتدريب وقياس تطور الكفاءة باستمرار</p></li>
+    </ol>
+  </div>
+</section>
+
+<div class="wave" data-dir="down" aria-hidden="true"></div>
+
+<!-- أهداف المبادرة -->
+<section class="sec dark" id="objectives" data-mini="target">
+  <div class="wrap">
+    <header class="head reveal">
+      <h2 class="h2">أهداف المبادرة <span>مستهدفات كمية ونوعية دقيقة</span></h2>
+    </header>
+    <ol class="rows">
+      <li class="reveal"><span class="num">01</span><h3>تصنيف الكفاءات السيبرانية</h3><p>قياس وتصنيف القدرات وفق معايير موثوقة ودقيقة</p></li>
+      <li class="reveal"><span class="num">02</span><h3>تعزيز جاهزية الكوادر</h3><p>تحديد مستوى الجاهزية وتوجيه الكفاءات نحو الأدوار المناسبة</p></li>
+      <li class="reveal"><span class="num">03</span><h3>تحديد فجوات المهارات</h3><p>رصد الفجوات وبناء مسارات تطوير فردية مستهدفة</p></li>
+      <li class="reveal"><span class="num">04</span><h3>دعم اتخاذ القرار</h3><p>توفير بيانات واضحة تساعد في التخطيط للقوى العاملة وتوزيع الكفاءات</p></li>
+      <li class="reveal"><span class="num">05</span><h3>بناء قدرات مستدامة</h3><p>تحديث القدرات والمهارات بما يتناسب مع تطور المخاطر السيبرانية</p></li>
+    </ol>
+  </div>
+</section>
+
+<div class="wave" data-dir="up" aria-hidden="true"></div>
+
+<!-- الوزن النسبي -->
+<section class="sec" id="methodology" data-mini="percent">
+  <div class="wrap">
+    <header class="head has-art reveal">
+      <div class="head-text">
+        <h2 class="h2">مصفوفة المواصفات <span class="hl">والوزن النسبي</span></h2>
+        <p class="lead">ربط دقيق للسيناريوهات والأسئلة بالمعارف والمهارات والقدرات (KSAs) والأدوار المحددة في إطار «سيوف»</p>
+      </div>
+      <canvas class="art" data-shape="matrix" aria-hidden="true"></canvas>
+    </header>
+    <div class="weights">
+      <article class="weight reveal">
+        <div class="led-screen"><canvas class="led" data-cols="23" data-rows="11" data-text="40%" role="img" aria-label="40 بالمئة"></canvas><div class="led-foot" aria-hidden="true"><i></i><span><b></b><b></b><b></b><b></b></span></div></div>
+        <h3>سيناريوهات عملية فنية</h3><p>محاكاة واقعية لمهام الحماية والدفاع</p>
+      </article>
+      <article class="weight reveal">
+        <div class="led-screen"><canvas class="led" data-cols="23" data-rows="11" data-text="30%" role="img" aria-label="30 بالمئة"></canvas><div class="led-foot" aria-hidden="true"><i></i><span><b></b><b></b><b></b><b></b></span></div></div>
+        <h3>معارف تطبيقية تخصصية</h3><p>أسئلة معرفية مربوطة بالأدوار</p>
+      </article>
+      <article class="weight reveal">
+        <div class="led-screen"><canvas class="led" data-cols="23" data-rows="11" data-text="20%" role="img" aria-label="20 بالمئة"></canvas><div class="led-foot" aria-hidden="true"><i></i><span><b></b><b></b><b></b><b></b></span></div></div>
+        <h3>مهارات تكتيكية تشغيلية</h3><p>إجراءات ميدانية تحت الضغط</p>
+      </article>
+      <article class="weight reveal">
+        <div class="led-screen"><canvas class="led" data-cols="23" data-rows="11" data-text="10%" role="img" aria-label="10 بالمئة"></canvas><div class="led-foot" aria-hidden="true"><i></i><span><b></b><b></b><b></b><b></b></span></div></div>
+        <h3>قدرات وسمات سلوكية</h3><p>سمات التعامل مع الحوادث والفرق</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<div class="wave" data-dir="down" aria-hidden="true"></div>
+
+<!-- المستويات -->
+<section class="sec dark" id="tiers" data-mini="bars">
+  <div class="wrap">
+    <header class="head reveal">
+      <h2 class="h2">معايير تصنيف <span class="hl">مستويات الكفاءة</span></h2>
+      <p class="lead">كل موهبة تحصل على رتبتها عبر نموذج نظرية الاستجابة للمفردة (IRT) والدرجات المعيارية (Z/T)، كلما زادت الأعمدة المضيئة ارتفعت الرتبة</p>
+    </header>
+    <div class="levels">
+      <article class="level reveal"><canvas class="led" data-cols="17" data-rows="9" data-bars="1" aria-hidden="true"></canvas><h3>نامٍ</h3><p>فجوات جوهرية في المعارف والمهارات الحرجة تتطلب خطة تطوير فردية عاجلة مع إعادة تقييم لاحق</p></article>
+      <article class="level reveal"><canvas class="led" data-cols="17" data-rows="9" data-bars="2" aria-hidden="true"></canvas><h3>واعد</h3><p>يمتلك الأساسيات المعرفية والمهارية، ويحتاج توجيهاً دورياً لسد فجوات الأداء والارتقاء للمسار المتقدم</p></article>
+      <article class="level reveal"><canvas class="led" data-cols="17" data-rows="9" data-bars="3" aria-hidden="true"></canvas><h3>متقدم</h3><p>يمتلك كافة الجدارات لتنفيذ مهام الدور باستقلالية وموثوقية عالية، مع قدرة مبرهنة على تفسير الحوادث</p></article>
+      <article class="level reveal"><canvas class="led" data-cols="17" data-rows="9" data-bars="4" aria-hidden="true"></canvas><h3>متميز</h3><p>عمق مهاري فائق في سيناريوهات الحماية والدفاع تحت الضغط العالي، مع هامش ثقة قياس مرتفع</p></article>
+    </div>
+  </div>
+</section>
+
+<div class="wave" data-dir="up" aria-hidden="true"></div>
+
+<!-- لوحة الأثر -->
+<section class="sec" id="value" data-mini="check">
+  <div class="wrap">
+    <header class="head has-art reveal">
+      <div class="head-text">
+        <h2 class="h2">لوحة الأثر <span class="hl">أمام القيادة</span></h2>
+        <p class="lead">أثر مباشر على كفاءة الإنفاق والجاهزية والامتثال ودعم القرار</p>
+      </div>
+      <canvas class="art" data-shape="crown" aria-hidden="true"></canvas>
+    </header>
+    <div class="cards">
+      <article class="card reveal"><span class="ic" aria-hidden="true"><canvas class="art" data-shape="i-target" data-n="11"></canvas></span><h3>كفاءة الإنفاق وتوجيه الاستثمار</h3><p>الانتقال من التدريب العشوائي إلى التطوير الموجّه، لتوجيه ميزانيات التدريب حصراً لسد الفجوات الفعلية ومنع هدر الموارد</p></article>
+      <article class="card reveal"><span class="ic" aria-hidden="true"><canvas class="art" data-shape="i-shield" data-n="11"></canvas></span><h3>تعزيز الجاهزية الدفاعية</h3><p>خفض المخاطر عبر سد فجوات الأدوار الحساسة وضمان الشخص المناسب في المكان المناسب بناءً على سيناريوهات محاكية للواقع</p></article>
+      <article class="card reveal"><span class="ic" aria-hidden="true"><canvas class="art" data-shape="i-check" data-n="11"></canvas></span><h3>الامتثال والمواءمة الوطنية</h3><p>امتثال كامل بنسبة 100% مع إطار «سيوف» ومعايير الهيئة الوطنية للأمن السيبراني (NCA)، لرفع تصنيف الوزارة في مؤشرات النضج</p></article>
+      <article class="card reveal"><span class="ic" aria-hidden="true"><canvas class="art" data-shape="i-chart" data-n="11"></canvas></span><h3>دعم القرار الاستراتيجي</h3><p>تزويد القيادة بمؤشر جاهزية بشرية موثوق ومدعوم بالذكاء الاصطناعي يسهّل الإحلال والترقية وخطط الاستدامة المعرفية</p></article>
+    </div>
+  </div>
+</section>
+
+<div class="wave" data-dir="down" aria-hidden="true"></div>
+
+<!-- الختام -->
+<section class="sec dark ending" id="register" data-mini="arrow">
+  <div class="wrap">
+    <div class="countdown reveal">
+      <p class="cd-label">يبدأ أقرب اختبار خلال</p>
+      <div class="led-screen">
+        <canvas class="led" id="cdLed" data-cols="51" data-rows="11" data-text="00:00:00" aria-hidden="true"></canvas>
+        <div class="led-foot" aria-hidden="true"><i></i><span><b></b><b></b><b></b><b></b></span></div>
+      </div>
+      <div class="cd-units" aria-hidden="true"><span>يوم</span><span>ساعة</span><span>دقيقة</span></div>
+    </div>
+    <header class="head reveal">
+      <h2 class="h2">طوّر قدراتك <span>وابدأ رحلتك نحو التميز السيبراني</span></h2>
+    </header>
+    <a class="pill pill-accent reveal" href="#camps">سجّل الآن <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></a>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div class="brand">
+      <img class="ng" src="../guard-ng-mark-sm.png" alt="شعار وزارة الحرس الوطني" width="134" height="160" loading="lazy">
+      <i aria-hidden="true"></i>
+      <img class="tq" src="../guard-tuwaiq.png" alt="أكاديمية طويق" loading="lazy">
+    </div>
+    <nav class="foot-links" aria-label="روابط التذييل">
+      <a href="./exam.html">آلية الاختبار</a>
+      <a href="https://tuwaiq.edu.sa/terms" target="_blank" rel="noopener">الشروط والأحكام</a>
+      <a href="https://tuwaiq.edu.sa/privacy" target="_blank" rel="noopener">سياسة الخصوصية</a>
+    </nav>
+    <p class="copy">© 2026 جميع الحقوق محفوظة لوزارة الحرس الوطني</p>
+  </div>
+</footer>
+
+<nav class="dock" aria-label="التنقل الرئيسي">
+  <a class="dock-home" href="#top" aria-label="أعلى الصفحة"><span class="mini" aria-hidden="true"></span><span class="dock-brand" aria-hidden="true"><img class="ng" src="../guard-ng-mark-sm.png" alt="" width="134" height="160"><i></i><img class="tq" src="../guard-tuwaiq.png" alt="" width="1323" height="260"></span></a>
+  <a class="dock-link" href="#top" aria-current="page">الرئيسية</a>
+  <a class="dock-link" href="./exam.html">الاختبار</a>
+  <a class="dock-cta" href="#camps">سجّل الآن <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></a>
+</nav>
+
+<script src="./matrix.js"></script>
+</body>
+</html>

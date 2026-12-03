@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex">
+<title>مصدر صورة المشاركة — 1200×630</title>
+<!-- مصدر og.jpg: تُفتح هذه الصفحة بمقاس 1200×630 وتُلتقط كصورة. المحتوى المهم داخل المربع الأوسط (630×630) لأن بعض التطبيقات تقصّ الصورة مربعة. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  html,body{margin:0}
+  body{position:relative;width:1200px;height:630px;overflow:hidden;background:#001c1a;color:#fff;font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;text-align:center}
+  canvas{position:absolute;inset:0;width:1200px;height:630px}
+  .brand{position:absolute;top:68px;inset-inline:0;display:flex;align-items:center;justify-content:center;gap:16px}
+  .brand .ng{height:56px;width:auto}
+  .brand .tq{height:27px;width:auto}
+  .brand i{width:1px;height:30px;background:rgba(214,186,149,.45)}
+  h1{position:absolute;top:396px;inset-inline:0;margin:0;font-size:66px;font-weight:500;line-height:1.24}
+  h1 b{display:block;font-weight:700;color:#d6ba95}
+</style>
+</head>
+<body>
+<canvas width="1200" height="630"></canvas>
+<div class="brand"><img class="ng" src="../guard-ng-mark-sm.png" alt=""><i></i><img class="tq" src="../guard-tuwaiq.png" alt=""></div>
+<h1>مبادرة استكشاف<b>المواهب السيبرانية</b></h1>
+<script>
+  // نفس درع الهيرو: يُرسم كمتجه ثم يُحوَّل إلى نقاط، بتدرّج من الرملي إلى أخضر الهوية المضيء
+  const cv = document.querySelector('canvas'), ctx = cv.getContext('2d');
+  const W = 1200, H = 630, P = 10, N = 23, EX = 49, EY = 14, SAND = [214, 186, 149], TEAL = [43, 185, 173];
+  const gx = (EX + (N - 1) / 2) * P, gy = (EY + (N - 1) / 2) * P + P / 2;
+  const S = 6, m = document.createElement('canvas'); m.width = m.height = N * S;
+  const x = m.getContext('2d'); x.scale(N * S / 100, N * S / 100);
+  const path = new Path2D('M50 6 C62 12 76 15 88 15 V50 C88 72 72 86 50 95 C28 86 12 72 12 50 V15 C24 15 38 12 50 6 Z');
+  x.fillStyle = 'rgba(255,255,255,.13)'; x.fill(path);
+  x.strokeStyle = 'rgba(255,255,255,.96)'; x.lineWidth = 4.4; x.lineJoin = 'round'; x.stroke(path);
+  x.fillStyle = '#fff'; x.beginPath(); x.arc(50, 40, 10, 0, 7); x.fill();
+  x.beginPath(); x.moveTo(45, 46); x.lineTo(55, 46); x.lineTo(60, 70); x.lineTo(40, 70); x.closePath(); x.fill();
+  const d = x.getImageData(0, 0, N * S, N * S).data;
+  // ضوء خافت خلف الدرع ومن الأعلى
+  let g = ctx.createRadialGradient(gx, gy, 0, gx, gy, 300);
+  g.addColorStop(0, 'rgba(43,185,173,.2)'); g.addColorStop(.55, 'rgba(43,185,173,.06)'); g.addColorStop(1, 'rgba(43,185,173,0)');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  // شبكة النقاط الخافتة (تتلاشى بعيدًا عن الدرع)
+  for (let r = 0; r <= H / P; r++) for (let c = 0; c <= W / P; c++) {
+    const px = c * P, py = r * P + P / 2, a = 0.1 * Math.pow(1 - Math.min(1, Math.hypot(px - gx, py - gy) / 760), 1.6) + 0.02;
+    ctx.fillStyle = `rgba(255,255,255,${a.toFixed(3)})`; ctx.fillRect(px - 0.9, py - 0.9, 1.8, 1.8);
+  }
+  // نقاط الدرع
+  for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) {
+    let sum = 0;
+    for (let sy = 0; sy < S; sy++) for (let sx = 0; sx < S; sx++) sum += d[((r * S + sy) * N * S + c * S + sx) * 4 + 3];
+    const v = sum / (S * S * 255);
+    if (v < 0.03) continue;
+    const k = Math.min(1, Math.max(0, (r / N - 0.2) / 0.68)), kk = 0.85 * k * k * (3 - 2 * k);
+    const col = SAND.map((s, i) => Math.round(s + (TEAL[i] - s) * kk));
+    ctx.fillStyle = `rgba(${col},${Math.min(1, v * 1.1 + 0.08).toFixed(3)})`;
+    ctx.beginPath(); ctx.arc((EX + c) * P, (EY + r) * P + P / 2, P * 0.29 * (0.8 + 0.5 * Math.min(1, v)), 0, 7); ctx.fill();
+  }
+</script>
+</body>
+</html>
